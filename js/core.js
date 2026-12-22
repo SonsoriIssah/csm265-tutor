@@ -27,7 +27,10 @@
   };
   function fill(t, r) {
     var used = {};
-    return t.replace(/\{([AODN])\}/g, function (_, k) { return used[k] || (used[k] = pick(FILL[k], r)); });
+    return t.replace(/\{([AODN])\}/g, function (_, k, at) {
+      var v = used[k] || (used[k] = pick(FILL[k], r)), start = !at || /[.?!]”? $/.test(t.slice(0, at));   // capital letter only at the start of a sentence
+      return k === 'N' ? v : (start ? v[0].toUpperCase() : v[0].toLowerCase()) + v.slice(1);
+    });
   }
   function lawLabel(l) { return l.act + ' ' + l.sec; }
   function drillItem(laws, r, avoid) {
@@ -38,22 +41,35 @@
     var others = shuffle(laws.filter(function (l) { return !clash[l.id] && l.head !== law.head; }), r).slice(0, 3);
     var set = [law].concat(others);
     return {
-      id: 'law-' + law.id, law: law.id, story: fill(pick(law.cases, r), r),
-      secs: shuffle(set.map(function (l) { return { t: lawLabel(l), ok: l === law, why: l === law ? law.why : lawLabel(l) + ' is about “' + l.head + '”, which is not what happened here.' }; }), r),
-      heads: shuffle(set.map(function (l) { return { t: l.head, ok: l === law }; }), r), why: law.why
+      id: 'law-' + law.id, key: law.id, topic: law.topic, src: law.src, story: fill(pick(law.cases, r), r), name: lawLabel(law), second: law.head,
+      ask: 'Which provision fits best?', ask2: 'What is its heading?', one: shuffle(set.map(function (l) { return { t: lawLabel(l), ok: l === law, why: l === law ? law.why : lawLabel(l) + ' is about “' + l.head + '”, which is not what happened here.' }; }), r),
+      two: shuffle(set.map(function (l) { return { t: l.head, ok: l === law }; }), r), why: law.why
     };
   }
-  function lawMcq(laws, r, avoid) { // the same item in objective form, for the mock
-    var d = drillItem(laws, r, avoid), law = laws.filter(function (l) { return l.id === d.law; })[0];
-    return { id: d.id, topic: law.topic, src: law.src, q: d.story + ' Which provision fits best?', opts: d.secs, tip: law.head };
+  function lawMcq(laws, r, avoid) { return asMcq(drillItem(laws, r, avoid), 'heading: '); }
+  function asMcq(d, word) { return { id: d.id, topic: d.topic, src: d.src, q: d.story + ' ' + d.ask, opts: d.one, tip: word + d.second }; }   // a drill item in objective form, for the mock
+  // ---- theory drill: the same shape as a law item, so the drill page and the mock treat both alike ----
+  function ideaItem(db, r, avoid, session) {
+    var all = db.ideas.filter(function (x) { return !session || sessionOf(db, x) === session; }), able = all.filter(function (x) { return !(avoid && avoid[x.id]); });
+    var it = pick(able.length ? able : all, r), fam = db.fams.filter(function (f) { return f.id === it.fam; })[0];
+    var set = shuffle(db.ideas.filter(function (x) { return x.fam === it.fam && x !== it && it.near.indexOf(x.id) < 0; }), r).slice(0, 3).map(function (x) { return { t: x.name, fix: x.fix, why: 'Not this one. ' + x.why }; });
+    shuffle(fam.decoys, r).slice(0, 3 - set.length).forEach(function (d) { set.push({ t: d[0], fix: d[1], why: d[2] }); });
+    set.push({ t: it.name, fix: it.fix, why: it.why, ok: true });
+    return {
+      id: 'idea-' + it.id, key: it.id, topic: fam.topic, src: it.src, story: fill(pick(it.cases, r), r), name: it.name, second: it.fix, ask: fam.ask, ask2: fam.ask2,
+      one: shuffle(set.map(function (o) { return { t: o.t, ok: !!o.ok, why: o.why }; }), r), two: shuffle(set.map(function (o) { return { t: o.fix, ok: !!o.ok }; }), r), why: it.why
+    };
   }
+  function sessionOf(db, idea) { var f = db.fams.filter(function (x) { return x.id === idea.fam; })[0]; return parseInt(f.topic, 10); }
+  function ideaMcq(db, r, avoid) { return asMcq(ideaItem(db, r, avoid), 'what goes with it: '); }
   // ---- mock exam -------------------------------------------------------------------------
-  var MOCKS = { short: { name: 'Short paper', mins: 35, obj: 10, law: 3, theory: 1 }, long: { name: 'Long paper', mins: 100, obj: 20, law: 6, theory: 3 } };
+  var MOCKS = { short: { name: 'Short paper', mins: 35, obj: 10, law: 2, idea: 1, theory: 1 }, long: { name: 'Long paper', mins: 100, obj: 20, law: 3, idea: 3, theory: 3 } };
   function marksOf(q) { return q.model.reduce(function (s, p) { return s + p[0]; }, 0); }
   function makeMock(db, mode, seed, seen) {
     var spec = MOCKS[mode], r = rng(seed), used = {}, obj = [], i;
     var nLaw = Math.min(spec.law, db.laws.filter(function (l) { return l.cases; }).length);
     for (i = 0; i < nLaw; i++) { var l = lawMcq(db.laws, r, used); used[l.id.slice(4)] = 1; obj.push(l); }
+    for (i = 0; i < Math.min(spec.idea, db.ideas.length); i++) { var x = ideaMcq(db, r, used); used[x.id.slice(5)] = 1; obj.push(x); }
     var need = spec.obj - obj.length, byTopic = {}, topics;
     choose(db.mcqs, db.mcqs.length, r, seen).forEach(function (m) { (byTopic[m.topic] = byTopic[m.topic] || []).push(m); });
     topics = shuffle(Object.keys(byTopic), r);
@@ -127,6 +143,6 @@
     out.forEach(function (d, k) { d.to = out[k + 1] ? out[k + 1].day - 1 : days; });   // each entry runs until the next one, so no day is left out
     return out;
   }
-  var api = { rng: rng, shuffle: shuffle, pick: pick, dealMcq: dealMcq, rightIndex: rightIndex, choose: choose, fill: fill, FILL: FILL, lawLabel: lawLabel, drillItem: drillItem, lawMcq: lawMcq, MOCKS: MOCKS, makeMock: makeMock, scoreMock: scoreMock, marksOf: marksOf, norm: norm, search: search, daysBetween: daysBetween, studyPlan: studyPlan, citesOf: citesOf, checkCite: checkCite };
+  var api = { rng: rng, shuffle: shuffle, pick: pick, dealMcq: dealMcq, rightIndex: rightIndex, choose: choose, fill: fill, FILL: FILL, lawLabel: lawLabel, drillItem: drillItem, lawMcq: lawMcq, ideaItem: ideaItem, ideaMcq: ideaMcq, MOCKS: MOCKS, makeMock: makeMock, scoreMock: scoreMock, marksOf: marksOf, norm: norm, search: search, daysBetween: daysBetween, studyPlan: studyPlan, citesOf: citesOf, checkCite: checkCite };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
 })(this);

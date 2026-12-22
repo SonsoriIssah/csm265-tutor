@@ -12,13 +12,13 @@ var APP = (function () {
   function bindExam(m) { var i = m.querySelector('#exam'); if (i) i.onchange = function () { Store.set(function (s) { s.exam = i.value; }); refresh(); }; }
   function labelOf(route) { // words for a saved link
     var p = route.split('/'), id = p[1];
-    return p[0] === 'q' && U.byId[id] ? U.byId[id].title : p[0] === 'topic' && U.topic[id] ? id + ' ' + U.topic[id].title : p[0] === 'walk' && U.walk[id] ? U.walk[id].title : route === 'law' ? 'Law table' : null;
+    return p[0] === 'q' && U.byId[id] ? U.byId[id].title : p[0] === 'topic' && U.topic[id] ? id + ' ' + U.topic[id].title : p[0] === 'walk' && U.walk[id] ? U.walk[id].title : route === 'law' ? 'Law table' : route === 'theory' ? 'Theory sheet' : null;
   }
 
   // ---- dashboard ----
   PAGES[''] = function () {
     var s = Store.get(), tops = DB.topics, prog = tops.map(function (t) { return U.topicProgress(t.id); });
-    var all = Math.round(prog.reduce(function (x, p) { return x + p.pct; }, 0) / tops.length), next = tops.filter(function (t, i) { return !prog[i].pass; })[0], html = U.head('CSM 265: study dashboard');
+    var all = Math.round(prog.reduce(function (x, p) { return x + p.pct; }, 0) / tops.length), next = U.nextTopic(), html = U.head('CSM 265: study dashboard');
     html += '<p>Learn computing ethics, law and professional practice from zero, one topic at a time.</p>';
     if (s.live) html += '<div class="flag"><b>You have a mock exam in progress.</b> ' + L('mock', 'Go back to it') + '</div>';
     html += '<div class="row">' + (next ? L('topic/' + next.id, (prog[tops.indexOf(next)].read ? 'Continue: ' : 'Start: ') + next.id + ' ' + next.title, 'btn main') : L('mock', 'All topics passed. Sit a mock exam', 'btn main')) + (s.last && labelOf(s.last) && !(next && s.last === 'topic/' + next.id) ? L(s.last, 'Resume: ' + labelOf(s.last), 'btn') : '') + '</div>';
@@ -54,7 +54,7 @@ var APP = (function () {
     if (d > 0) {
       var span = Math.min(d, 28), plan = Core.studyPlan(DB.topics, span), start = new Date(); start.setDate(start.getDate() + (d - span));
       if (d > span) html += '<p>You have time. Read each topic once before then. The plan below is for the last ' + span + ' days.</p>';
-      html += T(['Date', 'What to do'], plan.map(function (p) { return [dayName(start, p.day) + (p.to > p.day ? ' to ' + dayName(start, p.to) : ''), p.mock ? 'Mock exam or law drill, then repeat what you missed: ' + L('mock', 'mock') + ', ' + L('drill', 'drill') + ', ' + L('quiz/weak', 'missed questions') : p.topics.map(function (t) { return L('topic/' + t.id, t.id + ' ' + t.title); }).join('<br>')]; })) + '<p class="muted small">The plan covers the topics that are ready on this site. Add the other sessions from your slides.</p>';
+      html += T(['Date', 'What to do'], plan.map(function (p) { return [dayName(start, p.day) + (p.to > p.day ? ' to ' + dayName(start, p.to) : ''), p.mock ? 'Mock exam or a drill, then repeat what you missed: ' + L('mock', 'mock') + ', ' + L('drill/law', 'law drill') + ', ' + L('drill/theory', 'theory drill') + ', ' + L('quiz/weak', 'missed questions') : p.topics.map(function (t) { return L('topic/' + t.id, t.id + ' ' + t.title); }).join('<br>')]; })) + '<p class="muted small">The plan covers the topics that are ready on this site. Add the other sessions from your slides.</p>';
     } else html += '<p>With a date, this page builds a day-by-day plan. Without one, use this order: read the notes, do the lessons, pass the test, then move on. Keep the last quarter of your time for mock exams.</p>';
     html += '<h2>Three things to know about this course’s materials</h2><ul><li>Old citations are still in the outline. Use section 94 for unlawful access, not section 66. ' + L('q/s8-a5', 'See why') + '.</li><li>Many slides say “to check”. Do not quote a fine or prison term unless your lecturer confirms it.</li><li>A few slides contradict each other. ' + L('issues', 'See the full list') + '.</li></ul><p class="muted small">This is an unofficial study site for revision. It is not legal advice.</p>';
     return { title: 'Exam guide', html: html, init: bindExam };
@@ -69,10 +69,10 @@ var APP = (function () {
   };
   PAGES.bookmarks = function () {
     var keys = Object.keys(Store.get().marks).filter(function (k) { return Store.get().marks[k] && labelOf(k); });
-    return { title: 'Bookmarks', html: U.head('Bookmarks') + (keys.length ? '<ul class="list">' + keys.map(function (k) { return '<li>' + L(k, '<b>' + labelOf(k) + '</b><br><span class="muted small">' + ({ q: 'Lesson', topic: 'Topic notes', walk: 'Step by step', law: 'Table' })[k.split('/')[0]] + '</span>', 'item') + '</li>'; }).join('') + '</ul>' : '<div class="card"><p>Nothing here yet. Tap the ☆ at the top of a topic or lesson to keep it here.</p></div>') };
+    return { title: 'Bookmarks', html: U.head('Bookmarks') + (keys.length ? '<ul class="list">' + keys.map(function (k) { return '<li>' + L(k, '<b>' + labelOf(k) + '</b><br><span class="muted small">' + ({ q: 'Lesson', topic: 'Topic notes', walk: 'Step by step', law: 'Table', theory: 'Table' })[k.split('/')[0]] + '</span>', 'item') + '</li>'; }).join('') + '</ul>' : '<div class="card"><p>Nothing here yet. Tap the ☆ at the top of a topic or lesson to keep it here.</p></div>') };
   };
   PAGES.issues = function () {
-    return { title: 'Problems in the materials', html: U.head('Problems in the materials') + '<p>These are places where the slides or outline contradict each other, leave something out, or differ from the law itself. Nothing was corrected silently.</p>' + DB.issues.map(function (x) { return '<div class="card"><p class="muted small">' + x.where + '</p><p><b>What is wrong:</b> ' + x.what + '</p><p><b>What this site does:</b> ' + x.did + '</p>' + (x.ref ? L('q/' + x.ref, 'See the lesson') : '') + '</div>'; }).join('') + '<h2>What could not be checked</h2><ul><li>The full text of Act 843, Act 1038 and Act 772 could not be opened. Their sections are taught from the headings and descriptions on your slides.</li><li>Section 7 of Act 690, sections 124, 172 and 173 of Act 29, and Article 18(2) of the Constitution were read in published copies.</li></ul>' };
+    return { title: 'Problems in the materials', html: U.head('Problems in the materials') + '<p>These are places where the slides or outline contradict each other, leave something out, or differ from the law itself. Nothing was corrected silently.</p>' + DB.issues.map(function (x) { return '<div class="card"><p class="muted small">' + x.where + '</p><p><b>What is wrong:</b> ' + x.what + '</p><p><b>What this site does:</b> ' + x.did + '</p>' + (x.ref ? L('q/' + x.ref, 'See the lesson') : '') + '</div>'; }).join('') + '<h2>What could not be checked</h2><ul><li>The full text of Act 843, Act 1038 and Act 772 could not be opened. Their sections are taught from the headings and descriptions on your slides.</li><li>The ACM Code of Ethics could not be opened on its own website. Its points are quoted as they appear on your slides.</li><li>The Whistleblower Act, 2006 (Act 720) is not on your slides. The added notes about it rest on published summaries, not on the full text.</li><li>Section 7 of Act 690, sections 124, 172 and 173 of Act 29, and Article 18(2) of the Constitution were read in published copies.</li></ul>' };
   };
   var INDEX = null;
   function index() {
@@ -80,6 +80,7 @@ var APP = (function () {
     DB.topics.forEach(function (t) { t.sections.forEach(function (s) { INDEX.push({ href: 'topic/' + t.id, kind: 'Notes ' + t.id, title: s.h, body: t.title + ' ' + s.body }); }); });
     DB.questions.forEach(function (q) { INDEX.push({ href: 'q/' + q.id, kind: 'Lesson', title: q.title, body: [q.text, q.ask, q.idea, q.steps.join(' '), q.model.map(function (p) { return p[1]; }).join(' '), q.tip].join(' ') }); });
     DB.laws.forEach(function (l) { INDEX.push({ href: 'law', kind: 'Law', title: Core.lawLabel(l) + ': ' + l.head, body: l.why + ' section ' + l.sec }); });
+    DB.ideas.forEach(function (x) { INDEX.push({ href: 'theory', kind: 'Theory sheet', title: x.name, body: x.why + ' ' + x.fix }); });
     DB.terms.forEach(function (t) { INDEX.push({ href: 'topic/' + t.topic, kind: 'Term', title: t.t, body: t.d }); });
     DB.walks.forEach(function (w) { INDEX.push({ href: 'walk/' + w.id, kind: 'Step by step', title: w.title, body: w.story }); });
     return INDEX;
@@ -93,9 +94,9 @@ var APP = (function () {
   function nav() {
     var here = location.hash.replace(/^#\/?/, '');
     function a(h, t, n) { var on = h === '' ? here === '' : here === h || here.indexOf(h + '/') === 0; return '<a href="#/' + h + '"' + (on ? ' class="on" aria-current="page"' : '') + '><span>' + t + '</span>' + (n ? '<span class="n">' + n + '</span>' : '') + '</a>'; }
-    side.innerHTML = a('', 'Dashboard') + a('guide', 'Exam guide') + a('path', 'Checklist') + '<h2>Practise</h2>' + a('bank', 'Question bank') + a('quiz/all', 'Mixed quiz') + a('drill', 'Law drill') + a('walks', 'Step by step') + a('mock', 'Mock exam', Store.get().live ? 'in progress' : '') +
+    side.innerHTML = a('', 'Dashboard') + a('guide', 'Exam guide') + a('path', 'Checklist') + '<h2>Practise</h2>' + a('bank', 'Question bank') + a('quiz/all', 'Mixed quiz') + a('drill/law', 'Law drill') + a('drill/theory', 'Theory drill') + a('walks', 'Step by step') + a('mock', 'Mock exam', Store.get().live ? 'in progress' : '') +
       DB.sessions.filter(function (s) { return s.ready; }).map(function (s) { return '<h2>Session ' + s.id + '</h2>' + DB.topics.filter(function (t) { return t.session === s.id; }).map(function (t) { var p = U.topicProgress(t.id); return a('topic/' + t.id, t.id + ' ' + t.title, p.pass ? '✔' : p.pct ? p.pct + '%' : ''); }).join(''); }).join('') +
-      '<h2>Look up</h2>' + a('law', 'Law table') + a('glossary', 'Glossary') + a('bookmarks', 'Bookmarks') + a('issues', 'Problems in the materials');
+      '<h2>Look up</h2>' + a('law', 'Law table') + a('theory', 'Theory sheet') + a('glossary', 'Glossary') + a('bookmarks', 'Bookmarks') + a('issues', 'Problems in the materials');
   }
   function menu(open) { side.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
 

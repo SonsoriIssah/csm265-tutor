@@ -29,9 +29,15 @@ var UI = (function () {
     var total = qs.length + 2, got = done + (st.read ? 1 : 0) + (st.pass ? 1 : 0);
     return { read: !!st.read, pass: !!st.pass, best: st.best || 0, lessons: done, of: qs.length, pct: Math.round(100 * got / total) };
   }
+  var PARTS = { 1: 'Foundations', 2: 'Predicting behaviour and deciding well', 3: 'The law', 4: 'Property, contracts and AI' };
+  function partOf(t) { return Math.ceil(t.session / 3); }
+  function nextTopic() { // carry on from the last page visited; otherwise the first topic not yet passed
+    var s = Store.get(), p = (s.last || '').split('/'), id = p[0] === 'topic' ? p[1] : p[0] === 'q' && byId[p[1]] ? byId[p[1]].topic : '', from = DB.topics.indexOf(topicById[id]), todo = function (t) { return !topicProgress(t.id).pass; };
+    return DB.topics.slice(Math.max(0, from)).filter(todo)[0] || DB.topics.filter(todo)[0];
+  }
   function isOpen(id) {
     var i = DB.topics.map(function (t) { return t.id; }).indexOf(id), st = Store.get().stage;
-    if (i <= 0) return i === 0;
+    if (i < 0) return false; if (!i || partOf(DB.topics[i]) !== partOf(DB.topics[i - 1])) return true;   // the first topic of every part is always open
     return !!((st[id] || {}).open || (st[id] || {}).pass || (st[DB.topics[i - 1].id] || {}).pass);
   }
   function accuracyOf(id) { // how well the objective questions of a topic are going
@@ -83,7 +89,7 @@ var UI = (function () {
   function date(iso) { var d = new Date(iso); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
 
   return { byId: byId, topic: topicById, session: sessById, law: lawById, mcq: mcqById, walk: walkById, term: term, esc: esc, rich: rich, plain: plain, KIND: KIND, readyTopics: readyTopics,
-    questionsOf: questionsOf, mcqsOf: mcqsOf, topicProgress: topicProgress, isOpen: isOpen, accuracyOf: accuracyOf, logMcq: logMcq, bar: bar, star: star, head: head, link: link, crumbsFor: crumbsFor,
+    questionsOf: questionsOf, mcqsOf: mcqsOf, topicProgress: topicProgress, isOpen: isOpen, PARTS: PARTS, partOf: partOf, nextTopic: nextTopic, accuracyOf: accuracyOf, logMcq: logMcq, bar: bar, star: star, head: head, link: link, crumbsFor: crumbsFor,
     optionsHtml: optionsHtml, reveal: reveal, bindOptions: bindOptions, markRows: markRows, sumTicks: sumTicks, clock: clock, date: date };
 })();
 

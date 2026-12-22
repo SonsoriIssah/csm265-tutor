@@ -5,9 +5,10 @@
 
   // ---- checklist ----------------------------------------------------------------------------
   PAGES.path = function () {
-    var html = U.head('Checklist', null) + '<p>Work through one topic at a time. Read the notes, do the lessons, then pass the short test (5 out of 6) to open the next topic. In a hurry? You can open any topic early.</p><ol class="steps">';
+    var html = U.head('Checklist', null) + '<p>Work through one topic at a time. Read the notes, do the lessons, then pass the short test (5 out of 6) to open the next topic. The first topic of each part is always open. In a hurry? You can open any topic early.</p>', part = 0;
     DB.topics.forEach(function (t) {
-      var p = U.topicProgress(t.id), open = U.isOpen(t.id);
+      var p = U.topicProgress(t.id), open = U.isOpen(t.id), k = U.partOf(t);
+      if (k !== part) { html += (part ? '</ol>' : '') + '<h2>Part ' + k + ': ' + U.PARTS[k] + '</h2><ol class="steps">'; part = k; }
       html += '<li class="card" style="padding-left:52px"><h3>' + (open ? L('topic/' + t.id, t.id + ' ' + t.title) : t.id + ' ' + t.title) + '</h3><p class="muted small">Session ' + t.session + ' · about ' + t.mins + ' minutes · ' + t.goal + '</p>' + U.bar(p.pct) +
         '<p><span class="pill ' + (p.read ? 'ok' : '') + '">' + (p.read ? '✔ ' : '') + 'Notes read</span><span class="pill ' + (p.lessons === p.of ? 'ok' : '') + '">' + p.lessons + ' of ' + p.of + ' lessons done</span><span class="pill ' + (p.pass ? 'ok' : '') + '">' + (p.pass ? '✔ Test passed, best ' + p.best + '/6' : p.best ? 'Best test ' + p.best + '/6' : 'Test not taken') + '</span></p>' +
         '<div class="row">' + (open ? L('topic/' + t.id, 'Study', 'btn' + (p.read ? '' : ' main')) + L('test/' + t.id, p.pass ? 'Take the test again' : 'Take the test', 'btn' + (p.read && !p.pass ? ' main' : '')) : '<span class="muted">Opens when you pass the test before it.</span><button type="button" class="btn" data-open="' + t.id + '">Open it early</button>') + '</div></li>';
@@ -153,24 +154,36 @@
   PAGES.law = function () {
     var acts = []; DB.laws.forEach(function (l) { if (acts.indexOf(l.act) < 0) acts.push(l.act); });
     var full = { 'Constitution': 'The 1992 Constitution', 'Act 843': 'Act 843: Data Protection Act, 2012', 'Act 1038': 'Act 1038: Cybersecurity Act, 2020', 'CSA directive': 'CSA directive on critical information infrastructure', 'Act 772': 'Act 772: Electronic Transactions Act, 2008', 'Act 29': 'Act 29: Criminal Offences Act, 1960' };
-    var html = U.head('Law table', 'law') + '<p>The provisions from Sessions 7 to 9, in one place. Learn the number, the heading and one story for each.</p><div class="row">' + L('drill', 'Test yourself with the timed drill', 'btn main') + '</div><div class="flag"><b>No penalties here.</b> Your lecturer marks the penalty amounts “to check”, so this site does not give any. Do not guess a fine or a prison term in the exam.</div>';
+    var html = U.head('Law table', 'law') + '<p>The provisions from Sessions 7 to 9, in one place. Learn the number, the heading and one story for each.</p><div class="row">' + L('drill/law', 'Test yourself with the timed drill', 'btn main') + '</div><div class="flag"><b>No penalties here.</b> Your lecturer marks the penalty amounts “to check”, so this site does not give any. Do not guess a fine or a prison term in the exam.</div>';
     acts.forEach(function (a) {
       html += '<h2>' + full[a] + '</h2>' + T(['Section', 'Heading', 'Use it when', 'Source'], DB.laws.filter(function (l) { return l.act === a; }).map(function (l) { return [l.sec, l.head, l.why, '<span class="small muted">' + l.src + '</span>']; }));
     });
     html += '<h2>Other instruments on the slides</h2>' + T(['Instrument', 'What it is', 'Source'], [['ECOWAS Supplementary Act A/SA.1/01/10', 'The West African data protection rules, 2010', 'Session 7'], ['Malabo Convention', 'The African Union treaty on cybersecurity and personal data', 'Session 7'], ['Budapest Convention', 'The Council of Europe treaty on cybercrime, 2001', 'Session 8, slide 8'], ['Act 1038 ss.62, 63 and 65', 'Child sexual abuse material and related offences', 'Session 9, slide 11']]);
     return { title: 'Law table', html: html };
   };
-  PAGES.drill = function () {
-    var st = Store.get(), best = st.drills.slice(-5).reverse();
-    var html = U.head('Law drill') + '<div id="run"><p>You read a short story. You name the provision, then its heading. Each part is marked separately. The stories change every time.</p><div class="card"><h2>Choose how to answer</h2><div class="row"><button type="button" class="btn main" data-mode="pick">Choose from four (45 seconds each)</button><button type="button" class="btn" data-mode="type">Type from memory (60 seconds each)</button></div><p class="muted small">Start with the first. Move to typing once you score 8 or more, because the exam may not give you options.</p></div>' +
-      (best.length ? '<h2>Your last drills</h2>' + T(['Date', 'Way', 'Provision', 'Heading'], best.map(function (d) { return [U.date(d.at), d.mode === 'type' ? 'Typed' : 'Chosen', d.a + '/' + d.n, d.b + '/' + d.n]; })) : '') + '</div>';
-    return { title: 'Law drill', html: html, init: function (m) {
-      m.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { run(m.querySelector('#run'), b.dataset.mode); }; });
+  PAGES.theory = function () { // everything the theory drill can ask, on one page
+    return { title: 'Theory sheet', html: U.head('Theory sheet', 'theory') + '<p>The ideas from Sessions 4 to 6 that are easy to mix up, side by side. Cover the last column and test yourself.</p><div class="row">' + L('drill/theory', 'Test yourself with the timed drill', 'btn main') + '</div>' + DB.fams.map(function (f) {
+      return '<h2>' + f.name + '</h2><p class="small">' + L('topic/' + f.topic, 'Notes ' + f.topic) + '</p>' + T(['Idea', 'How to recognise it', f.col2], DB.ideas.filter(function (x) { return x.fam === f.id; }).map(function (x) { return [x.name, x.why, x.fix]; }));
+    }).join('') };
+  };
+  var DRILL = {
+    law: { name: 'Law drill', intro: 'You read a short story. You name the provision, then its heading.', one: 'Provision', two: 'Heading', sheet: ['law', 'Law table'], make: function (r, used) { return Core.drillItem(DB.laws, r, used); } },
+    theory: { name: 'Theory drill', intro: 'You read a short story. You name the idea, then what goes with it, such as the control or the question.', one: 'Idea', two: 'What goes with it', sheet: ['theory', 'Theory sheet'], make: function (r, used, set) { return Core.ideaItem(DB, r, used, +set || 0); } }
+  };
+  PAGES.drill = function (kind) {
+    var k = kind || 'law', D = Object.prototype.hasOwnProperty.call(DRILL, k) && DRILL[k]; if (!D) return null;
+    var best = Store.get().drills.filter(function (d) { return (d.kind || 'law') === k; }).slice(-5).reverse();
+    var html = U.head(D.name) + '<div id="run"><p>' + D.intro + ' Each part is marked separately. The stories change every time.</p><div class="card">' + (k === 'law' ?
+      '<h2>Choose how to answer</h2><div class="row"><button type="button" class="btn main" data-mode="pick">Choose from four (45 seconds each)</button><button type="button" class="btn" data-mode="type">Type from memory (60 seconds each)</button></div><p class="muted small">Start with the first. Move to typing once you score 8 or more, because the exam may not give you options.</p>' :
+      '<h2>Choose what to practise</h2><div class="row"><button type="button" class="btn main" data-mode="pick">All ideas</button>' + [4, 5, 6].map(function (n) { return '<button type="button" class="btn" data-mode="pick" data-set="' + n + '">Session ' + n + '</button>'; }).join('') + '</div><p class="muted small">Ten stories, 45 seconds each. Study the ' + L('theory', 'theory sheet') + ' first if you are new to these.</p>') + '</div>' +
+      (best.length ? '<h2>Your last drills</h2>' + T(['Date', 'Way', D.one, D.two], best.map(function (d) { return [U.date(d.at), d.mode === 'type' ? 'Typed' : d.set ? 'Session ' + d.set : k === 'law' ? 'Chosen' : 'All ideas', d.a + '/' + d.n, d.b + '/' + d.n]; })) : '') + '</div>';
+    return { title: D.name, html: html, init: function (m) {
+      m.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { run(m.querySelector('#run'), k, b.dataset.mode, b.dataset.set || ''); }; });
     } };
   };
-  function run(root, mode) {
-    var N = 10, r = Core.rng(seedNow()), used = {}, items = [], i, k = 0, a = 0, b = 0, over = false, log = [];
-    for (i = 0; i < N; i++) { var d = Core.drillItem(DB.laws, r, used); used[d.law] = 1; items.push(d); }
+  function run(root, kind, mode, set) {
+    var D = DRILL[kind], N = 10, r = Core.rng(seedNow()), used = {}, items = [], i, k = 0, a = 0, b = 0, over = false, log = [];
+    for (i = 0; i < N; i++) { var d = D.make(r, used, set); used[d.key] = 1; items.push(d); }
     var end = Date.now() + N * (mode === 'type' ? 60 : 45) * 1000;
     root.innerHTML = '<div class="timer"><span id="pos"></span><span id="clk"></span></div><div id="item"></div>';
     function tick() { var left = (end - Date.now()) / 1000, c = root.querySelector('#clk'); if (!c) return TIMER.stop(); c.textContent = U.clock(left); root.querySelector('.timer').classList.toggle('low', left < 30); if (left <= 0) { over = true; finish(); } }
@@ -178,31 +191,31 @@
     function group(name, list, label) { return '<fieldset class="card" style="border-radius:10px"><legend><b>' + label + '</b></legend><div class="opts" data-g="' + name + '">' + list.map(function (o, j) { return '<button type="button" class="opt" data-i="' + j + '" aria-pressed="false"><span class="l">' + 'ABCD'[j] + '</span><span>' + U.esc(o.t) + '</span></button>'; }).join('') + '</div></fieldset>'; }
     function show() {
       var d = items[k], sel = {}; root.querySelector('#pos').textContent = 'Story ' + (k + 1) + ' of ' + N;
-      root.querySelector('#item').innerHTML = '<div class="card"><p class="qt">' + U.esc(d.story) + '</p></div>' + (mode === 'type' ? '<div class="card"><label><b>Part 1. Type the Act and the section</b><br><input id="cite" class="btn" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" autocapitalize="off" placeholder="For example: Act 843 s.1"></label></div>' : group('a', d.secs, 'Part 1. Which provision fits best?')) + group('b', d.heads, 'Part 2. What is its heading?') + '<div class="row"><button type="button" class="btn main" id="chk">Check both parts</button></div><div id="fb" aria-live="polite"></div>';
+      root.querySelector('#item').innerHTML = '<div class="card"><p class="qt">' + U.esc(d.story) + '</p></div>' + (mode === 'type' ? '<div class="card"><label><b>Part 1. Type the Act and the section</b><br><input id="cite" class="btn" style="width:100%;text-align:left;margin-top:6px" autocomplete="off" autocapitalize="off" placeholder="For example: Act 843 s.1"></label></div>' : group('a', d.one, 'Part 1. ' + d.ask)) + group('b', d.two, 'Part 2. ' + d.ask2) + '<div class="row"><button type="button" class="btn main" id="chk">Check both parts</button></div><div id="fb" aria-live="polite"></div>';
       root.querySelectorAll('[data-g]').forEach(function (g) { g.querySelectorAll('.opt').forEach(function (o) { o.onclick = function () { g.querySelectorAll('.opt').forEach(function (x) { x.classList.toggle('sel', x === o); x.setAttribute('aria-pressed', x === o); }); sel[g.dataset.g] = +o.dataset.i; }; }); });
       var ci = root.querySelector('#cite'); if (ci) { ci.focus({ preventScroll: true }); ci.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } }; }
       root.querySelector('#chk').onclick = check;
       function check() {
-        var law = U.law[d.law], fb = root.querySelector('#fb'), msg = [], okA, okB;
+        var fb = root.querySelector('#fb'), msg = [], okA, okB;
         if (sel.b == null || (mode === 'type' ? !ci.value.trim() : sel.a == null)) { fb.innerHTML = '<p class="badbox">Answer both parts first. A guess is fine.</p>'; return; }
         if (mode === 'type') {
-          var c = Core.checkCite(ci.value, law, DB.laws); okA = c.act && c.sec; ci.disabled = true;
-          msg.push(okA ? '✔ Provision: right.' : '✘ Provision: the Act is ' + (c.act ? 'right' : 'missing or wrong') + ', and the section is ' + (c.sec ? 'right' : 'wrong') + '. The answer is <b>' + Core.lawLabel(law) + '</b>.' + (c.near ? ' Your answer, ' + Core.lawLabel(c.near) + ' (' + c.near.head + '), could be argued too, but this one is more direct.' : ''));
-        } else { okA = d.secs[sel.a].ok; msg.push(okA ? '✔ Provision: right.' : '✘ Provision: ' + d.secs[sel.a].why + ' The answer is <b>' + Core.lawLabel(law) + '</b>.'); }
-        okB = d.heads[sel.b].ok; msg.push(okB ? '✔ Heading: right.' : '✘ Heading: the answer is <b>' + law.head + '</b>.');
-        root.querySelectorAll('[data-g]').forEach(function (g) { var list = g.dataset.g === 'a' ? d.secs : d.heads; g.querySelectorAll('.opt').forEach(function (o, j) { o.disabled = true; o.classList.remove('sel'); if (list[j].ok) o.classList.add('right'); else if (j === sel[g.dataset.g]) o.classList.add('wrong'); }); });
+          var c = Core.checkCite(ci.value, U.law[d.key], DB.laws); okA = c.act && c.sec; ci.disabled = true;
+          msg.push(okA ? '✔ Provision: right.' : '✘ Provision: the Act is ' + (c.act ? 'right' : 'missing or wrong') + ', and the section is ' + (c.sec ? 'right' : 'wrong') + '. The answer is <b>' + d.name + '</b>.' + (c.near ? ' Your answer, ' + Core.lawLabel(c.near) + ' (' + c.near.head + '), could be argued too, but this one is more direct.' : ''));
+        } else { okA = d.one[sel.a].ok; msg.push(okA ? '✔ ' + D.one + ': right.' : '✘ ' + D.one + ': ' + d.one[sel.a].why + ' The answer is <b>' + d.name + '</b>.'); }
+        okB = d.two[sel.b].ok; msg.push(okB ? '✔ ' + D.two + ': right.' : '✘ ' + D.two + ': the answer is <b>' + d.second + '</b>.');
+        root.querySelectorAll('[data-g]').forEach(function (g) { var list = g.dataset.g === 'a' ? d.one : d.two; g.querySelectorAll('.opt').forEach(function (o, j) { o.disabled = true; o.classList.remove('sel'); if (list[j].ok) o.classList.add('right'); else if (j === sel[g.dataset.g]) o.classList.add('wrong'); }); });
         if (okA) a++; if (okB) b++; log.push({ d: d, okA: okA, okB: okB });
         root.querySelector('#chk').parentNode.hidden = true;
-        fb.innerHTML = '<div class="' + (okA && okB ? 'good' : 'badbox') + '"><p>' + msg.join('<br>') + '</p><p><b>Why:</b> ' + law.why + ' <span class="muted small">' + law.src + '</span></p></div><div class="row"><button type="button" class="btn main" id="nx">' + (k + 1 < N ? 'Next story' : 'See your result') + '</button></div>';
+        fb.innerHTML = '<div class="' + (okA && okB ? 'good' : 'badbox') + '"><p>' + msg.join('<br>') + '</p><p><b>Why:</b> ' + d.why + ' <span class="muted small">' + d.src + '</span></p></div><div class="row"><button type="button" class="btn main" id="nx">' + (k + 1 < N ? 'Next story' : 'See your result') + '</button></div>';
         var nb = root.querySelector('#nx'); nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest' });
         nb.onclick = function () { k++; if (k < N) { show(); window.scrollTo(0, 0); } else finish(); };
       }
     }
     function finish() {
-      TIMER.stop(); Store.set(function (s) { s.drills.push({ at: new Date().toISOString(), mode: mode, a: a, b: b, n: N }); s.drills = s.drills.slice(-20); });
+      TIMER.stop(); Store.set(function (s) { s.drills.push({ at: new Date().toISOString(), kind: kind, mode: mode, set: set, a: a, b: b, n: N }); s.drills = s.drills.slice(-30); });
       var bad = log.filter(function (x) { return !x.okA || !x.okB; });
-      root.innerHTML = '<div class="card">' + (over ? '<p class="badbox"><b>Time is up.</b> You answered ' + log.length + ' of ' + N + '.</p>' : '') + '<div class="grid"><div><p class="stat">' + a + ' / ' + N + '</p>provisions right</div><div><p class="stat">' + b + ' / ' + N + '</p>headings right</div></div>' +
-        (bad.length ? '<h2>Learn these again</h2><ul>' + bad.map(function (x) { var l = U.law[x.d.law]; return '<li><b>' + Core.lawLabel(l) + ', ' + l.head + '.</b> ' + l.why + '</li>'; }).join('') + '</ul>' : log.length ? '<p class="good">No mistakes in the stories you answered.</p>' : '') + '</div><div class="row"><button type="button" class="btn main" id="again">New drill</button>' + L('law', 'Law table', 'btn') + '</div>';
+      root.innerHTML = '<div class="card">' + (over ? '<p class="badbox"><b>Time is up.</b> You answered ' + log.length + ' of ' + N + '.</p>' : '') + '<div class="grid"><div><p class="stat">' + a + ' / ' + N + '</p>part 1: ' + D.one.toLowerCase() + '</div><div><p class="stat">' + b + ' / ' + N + '</p>part 2: ' + D.two.toLowerCase() + '</div></div>' +
+        (bad.length ? '<h2>Learn these again</h2><ul>' + bad.map(function (x) { return '<li><b>' + x.d.name + ': ' + x.d.second + '.</b> ' + x.d.why + '</li>'; }).join('') + '</ul>' : log.length ? '<p class="good">No mistakes in the stories you answered.</p>' : '') + '</div><div class="row"><button type="button" class="btn main" id="again">New drill</button>' + L(D.sheet[0], D.sheet[1], 'btn') + '</div>';
       root.querySelector('#again').onclick = APP.refresh; window.scrollTo(0, 0);
     }
     show();

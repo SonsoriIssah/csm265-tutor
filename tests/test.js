@@ -51,8 +51,10 @@ group('every question has a full lesson', () => {
     if (q.walk) ok(UI.walk[q.walk], n + ' points to a missing walkthrough');
   });
   // every question slot on the slides must be covered once (typed by hand from the slides)
-  const slots = { 7: ['slide 19, question 1', 'slide 19, question 2', 'slide 19, question 3', 'slide 19, question 4', 'slide 19, question 5'], 8: [1, 2, 3, 4, 5].map(i => 'slide 18, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 19, question ' + i), ['activity 1', 'activity 2', 'activity 3', 'slide 20']), 9: [1, 2, 3, 4, 5].map(i => 'slide 31, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 32, question ' + i), ['slide 26, activity 1', 'activity 2', 'activity 3', 'activity 4', 'slide 33']) };
+  const five = (s, k) => [1, 2, 3, 4, 5].map(i => 'slide ' + s + ', question ' + i).slice(0, k || 5);
+  const slots = { 4: [...five(17), ...five(18), 'slide 6, activity 1', 'slide 9, activity 2', 'slide 11, activity 3', 'slide 13, activity 4', 'slide 19'], 5: [...five(18), ...five(19), 'slide 10, activity 1', 'slide 14, activity 2', 'slide 15, activity 3', 'slide 20'], 6: [...five(21), ...five(22), 'slide 12, activity 1', 'slide 13, activity 2', 'slide 15, activity 3', 'slide 18, activity 4', 'slide 23'], 7: ['slide 19, question 1', 'slide 19, question 2', 'slide 19, question 3', 'slide 19, question 4', 'slide 19, question 5'], 8: [1, 2, 3, 4, 5].map(i => 'slide 18, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 19, question ' + i), ['activity 1', 'activity 2', 'activity 3', 'slide 20']), 9: [1, 2, 3, 4, 5].map(i => 'slide 31, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 32, question ' + i), ['slide 26, activity 1', 'activity 2', 'activity 3', 'activity 4', 'slide 33']) };
   Object.keys(slots).forEach(s => slots[s].forEach(x => { const hit = DB.questions.filter(q => [q.src].concat(q.also || []).some(y => y.startsWith('Session ' + s + ',') && y.includes(x))); ok(hit.length === 1, 'Session ' + s + ', ' + x + ' is covered by ' + hit.length + ' lessons'); }));
+  DB.sessions.filter(s => s.ready).forEach(s => ok(slots[s.id], 'Session ' + s.id + ' is ready but has no hand-typed list of questions'));
   DB.sessions.filter(s => s.ready).forEach(s => { const merged = DB.questions.filter(q => q.session === s.id && (q.also || []).some(a => a.startsWith('Session ' + s.id + ',') && /activity \d/.test(a))).length; const n = DB.questions.filter(q => q.session === s.id).length; ok(n + merged === s.count, 'Session ' + s.id + ' has ' + n + ' lessons and ' + merged + ' merged, but the slides have ' + s.count); });
 });
 
@@ -95,17 +97,43 @@ group('law table against the slides', () => {
 group('law drill: 6,000 random stories', () => {
   const by = Object.fromEntries(DB.laws.map(l => [l.id, l])), seen = {};
   for (let s = 0; s < 6000; s++) {
-    const d = Core.drillItem(DB.laws, Core.rng(s * 7919 + 1)), law = by[d.law], bad = m => fails.length < 40 && fails.push('drill seed ' + s + ': ' + m); seen[d.law] = 1;
-    if (d.secs.length !== 4 || d.heads.length !== 4 || new Set(d.secs.map(x => x.t)).size !== 4 || new Set(d.heads.map(x => x.t)).size !== 4) bad('options are not four different ones');
-    if (d.secs.filter(x => x.ok).length !== 1 || d.heads.filter(x => x.ok).length !== 1) bad('not exactly one right answer');
-    if (/[{}]/.test(d.story)) bad('unfilled story');
+    const d = Core.drillItem(DB.laws, Core.rng(s * 7919 + 1)), law = by[d.key], bad = m => fails.length < 40 && fails.push('drill seed ' + s + ': ' + m); seen[d.key] = 1;
+    if (d.one.length !== 4 || d.two.length !== 4 || new Set(d.one.map(x => x.t)).size !== 4 || new Set(d.two.map(x => x.t)).size !== 4) bad('options are not four different ones');
+    if (d.one.filter(x => x.ok).length !== 1 || d.two.filter(x => x.ok).length !== 1) bad('not exactly one right answer');
+    if (/[{}]/.test(d.story) || !/^[A-Z“]/.test(d.story)) bad('unfilled story, or no capital letter: ' + d.story);
     // independent answer: find the law whose case pattern matches the story, without using the ok flags
     const m = DB.laws.filter(l => (l.cases || []).some(c => new RegExp('^' + c.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[AODN]\}/g, '.+?') + '$').test(d.story)));
-    if (m.length !== 1 || m[0].act + ' ' + m[0].sec !== d.secs.find(x => x.ok).t || m[0].head !== d.heads.find(x => x.ok).t) bad('the marked answer differs from the independent one');
-    d.secs.filter(x => !x.ok).forEach(x => { const o = DB.laws.find(l => l.act + ' ' + l.sec === x.t); if (law.near.includes(o.id)) bad('offers a provision that could also be right: ' + x.t); if (!x.why.includes(o.head)) bad('wrong reason'); });
+    if (m.length !== 1 || m[0].act + ' ' + m[0].sec !== d.one.find(x => x.ok).t || m[0].head !== d.two.find(x => x.ok).t) bad('the marked answer differs from the independent one');
+    d.one.filter(x => !x.ok).forEach(x => { const o = DB.laws.find(l => l.act + ' ' + l.sec === x.t); if (law.near.includes(o.id)) bad('offers a provision that could also be right: ' + x.t); if (!x.why.includes(o.head)) bad('wrong reason'); });
     pass++;
   }
   ok(Object.keys(seen).length === DB.laws.filter(l => l.cases).length, 'some provisions never appear in the drill');
+});
+
+// Typed by hand from Session 4 slides 4, 7, 10 and 12, Session 5 slides 9, 11 and 13, and Session 6 slides 6, 8 and 10. A second source for the theory sheet.
+const FAMILIES = { tpb: ['Attitude', 'Subjective norm', 'Perceived behavioural control'], rat: ['Motivated offender', 'Suitable target', 'Absence of a capable guardian'], rct: ['effort', 'reward', 'risk'], stt: ['Suppressed tendencies', 'Cyberspace features', 'Movement between spaces'], neut: ['Denial of responsibility', 'Denial of injury', 'Denial of the victim', 'Condemnation of the condemners', 'Appeal to higher loyalties'], fraud: ['Pressure', 'Opportunity', 'Rationalisation'],
+  theory: ['Theory of Planned Behaviour=Shape attitudes, norms and perceived control', 'Routine Activity Theory=Break one element, such as adding a guardian', 'Rational Choice Theory=Raise effort and detection; reduce reward', 'Space Transition Theory=Monitor transitions such as remote access', 'Panopticon=Disclosed and proportionate monitoring', 'Neutralisation Theory=Challenge excuses in policy and training', 'Fraud Triangle=Relieve pressure, cut opportunity, counter excuses'],
+  mice: ['Money=Does the problem statement consider financial pressure?', 'Ideology=Are all alternatives given a fair hearing?', 'Compromise=Is anyone being pressured, and is a safe route open?', 'Ego=Is the decision driven by recognition rather than duty?'], tests: ['Harm=Who is harmed, and how badly?', 'Publicity=Would I be comfortable if this were reported?', 'Code=Which ACM points apply, and does the option meet them?', 'Fairness=Who bears the cost, and who gains?'],
+  grid: ['High power, high interest=Manage closely', 'High power, low interest=Keep satisfied', 'Low power, high interest=Keep informed', 'Low power, low interest=Monitor'] };
+group('theory sheet against the slides', () => {
+  ok(DB.fams.length === Object.keys(FAMILIES).length, 'the families and the hand-typed list differ in number');
+  DB.fams.forEach(f => { const own = DB.ideas.filter(x => x.fam === f.id), want = FAMILIES[f.id] || []; ok(own.length === want.length, f.id + ' has ' + own.length + ' members, the slides have ' + want.length); want.forEach((w, i) => { const [n, fix] = w.split('='); ok(own[i] && own[i].name.toLowerCase().includes(n.toLowerCase()), f.id + ' member ' + (i + 1) + ' should be ' + n); if (fix) ok(own[i].fix.startsWith(fix), n + ' is matched with “' + own[i].fix + '”'); }); ok(T(f.topic) && f.ask && f.ask2 && f.col2, f.id + ' is incomplete');
+    own.forEach(x => { ok(x.why && x.src.startsWith('Session ' + T(f.topic).session + ',') && x.cases.length >= 2, x.id + ' is incomplete'); x.near.forEach(n => { const o = DB.ideas.find(y => y.id === n); ok(o && o.fam === x.fam && o.near.includes(x.id), x.id + ' and ' + n + ' are not marked as close to each other'); }); ok(own.length - 1 - x.near.length + f.decoys.length >= 3, x.id + ' cannot get three wrong options'); }); });
+});
+group('theory drill: 8,000 random stories', () => {
+  const seen = {}, esc = c => c.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[AODN]\}/g, '.+?'), pats = DB.ideas.flatMap(x => x.cases.map(c => [x, new RegExp('^' + esc(c) + '$')]));
+  for (let s = 0; s < 8000; s++) {
+    const set = [0, 4, 5, 6][s % 4], d = Core.ideaItem(DB, Core.rng(s * 6151 + 2), {}, set), bad = m => fails.length < 40 && fails.push('theory seed ' + s + ': ' + m); seen[d.key] = 1;
+    [d.one, d.two].forEach(o => { if (o.length !== 4 || new Set(o.map(x => x.t)).size !== 4) bad('options are not four different ones'); if (o.filter(x => x.ok).length !== 1) bad('not exactly one right answer'); });
+    if (/[{}]/.test(d.story) || !/^[A-Z“]/.test(d.story) || /[a-z,] (A|An) /.test(d.story)) bad('unfilled story, or a wrong capital letter: ' + d.story);
+    // independent answer: find the idea whose story pattern matches, without using the ok flags
+    const m = [...new Set(pats.filter(p => p[1].test(d.story)).map(p => p[0]))];
+    if (m.length !== 1 || m[0].name !== d.one.find(x => x.ok).t || m[0].fix !== d.two.find(x => x.ok).t) bad('the marked answer differs from the independent one: ' + d.story);
+    const topic = DB.fams.find(f => f.id === m[0].fam).topic; if (set && T(topic).session !== set) bad('comes from the wrong session');
+    d.one.concat(d.two).filter(x => !x.ok).forEach(x => { const o = DB.ideas.find(y => y.fam === m[0].fam && (y.name === x.t || y.fix === x.t)); if (o ? m[0].near.includes(o.id) : !DB.fams.find(f => f.id === m[0].fam).decoys.some(y => y.includes(x.t))) bad('offers an idea that could also be right, or an unknown one: ' + x.t); });
+    pass++;
+  }
+  ok(Object.keys(seen).length === DB.ideas.length, 'some ideas never appear in the drill');
 });
 
 group('typed citations', () => {
@@ -118,23 +146,23 @@ group('typed citations', () => {
 });
 
 group('mock exam: 1,000 random papers', () => {
-  const SPEC = { short: { obj: 10, law: 3, theory: 1, total: 25 }, long: { obj: 20, law: 6, theory: 3, total: 65 } };
+  const SPEC = { short: { obj: 10, law: 2, idea: 1, theory: 1, total: 25 }, long: { obj: 20, law: 3, idea: 3, theory: 3, total: 65 } };
   for (let s = 0; s < 1000; s++) {
     const mode = s % 2 ? 'long' : 'short', e = SPEC[mode], k = Core.makeMock(DB, mode, s * 104729 + 3, {}), bad = m => fails.length < 40 && fails.push(mode + ' paper ' + s + ': ' + m);
     if (k.obj.length !== e.obj || k.theory.length !== e.theory || k.total !== e.total) bad('wrong size or total');
     if (new Set(k.obj.map(o => o.id)).size !== e.obj) bad('repeats an objective question');
-    if (k.obj.filter(o => o.id.startsWith('law-')).length !== e.law) bad('wrong number of law stories');
+    if (k.obj.filter(o => o.id.startsWith('law-')).length !== e.law || k.obj.filter(o => o.id.startsWith('idea-')).length !== e.idea) bad('wrong number of law or theory stories');
     if (new Set(k.theory.map(t => Q(t.a).session)).size !== e.theory || k.theory.some(t => Q(t.a).session !== Q(t.b).session || Q(t.a).kind !== 'applied' || Q(t.b).kind !== 'critical')) bad('written questions are badly matched');
     if (JSON.stringify(k) !== JSON.stringify(Core.makeMock(DB, mode, s * 104729 + 3, {}))) bad('the same seed gives another paper');
     // score random answers twice: once with the site's code, once with separate code that looks the answers up in the content
     const r = Core.rng(s + 5), ans = { obj: k.obj.map(() => r() < 0.1 ? null : Math.floor(r() * 4)), theory: {} }; let sum = 0, n = 0;
     k.theory.forEach((t, i) => ['a', 'b'].forEach(p => { const x = Math.floor(r() * (p === 'a' ? 6 : 11)); ans.theory[i + p] = x; sum += x; }));
-    k.obj.forEach((o, i) => { if (ans.obj[i] === null) return; const chosen = o.opts[ans.obj[i]].t, m = DB.mcqs.find(x => x.id === o.id), l = DB.laws.find(x => 'law-' + x.id === o.id); if (chosen === (m ? m.opts[0][0] : l.act + ' ' + l.sec)) n++; });
+    k.obj.forEach((o, i) => { if (ans.obj[i] === null) return; const chosen = o.opts[ans.obj[i]].t, m = DB.mcqs.find(x => x.id === o.id), l = DB.laws.find(x => 'law-' + x.id === o.id), d = DB.ideas.find(x => 'idea-' + x.id === o.id); if (chosen === (m ? m.opts[0][0] : l ? l.act + ' ' + l.sec : d.name)) n++; });
     const sc = Core.scoreMock(k, ans); if (sc.obj !== n || sc.got !== n + sum || sc.pct !== Math.round((n + sum) / e.total * 100)) bad('score differs from the independent one');
     pass++;
   }
   // a second paper should prefer questions that were not in the first
-  for (let s = 0; s < 100; s++) { const a = Core.makeMock(DB, 'long', s, {}), seen = {}; a.obj.forEach(o => { seen[o.id] = 1; }); a.theory.forEach(t => { seen[t.a] = seen[t.b] = 1; }); const b = Core.makeMock(DB, 'long', s + 9999, seen); ok(!b.obj.some(o => !o.id.startsWith('law-') && seen[o.id]) && !b.theory.some(t => seen[t.a] || seen[t.b]), 'paper ' + s + ' repeats questions while unseen ones remain'); }
+  for (let s = 0; s < 100; s++) { const a = Core.makeMock(DB, 'long', s, {}), seen = {}; a.obj.forEach(o => { seen[o.id] = 1; }); a.theory.forEach(t => { seen[t.a] = seen[t.b] = 1; }); const b = Core.makeMock(DB, 'long', s + 9999, seen); ok(!b.obj.some(o => !/^(law|idea)-/.test(o.id) && seen[o.id]) && !b.theory.some(t => seen[t.a] || seen[t.b]), 'paper ' + s + ' repeats questions while unseen ones remain'); }
   const spread = [0, 0, 0, 0]; for (let s = 0; s < 4000; s++) spread[Core.rightIndex(Core.dealMcq(DB.mcqs[s % DB.mcqs.length], Core.rng(s * 31)))]++; ok(spread.every(x => x > 850 && x < 1150), 'the right answer favours one letter: ' + spread);
 });
 
@@ -143,17 +171,26 @@ group('study plan and dates', () => {
   ok(Core.daysBetween(new Date(2027, 0, 1), new Date(2027, 0, 31)) === 30 && Core.daysBetween(new Date(2026, 11, 31, 23), new Date(2027, 0, 1, 1)) === 1, 'day count is wrong');
 });
 
+group('order of study', () => {
+  ok(DB.sessions.every((s, i) => s.id === i + 1), 'sessions are out of order');
+  const ids = DB.topics.map(t => t.id); ok(ids.join() === ids.slice().sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b)).join(), 'topics are out of order');
+  DB.topics.forEach((t, i) => { const first = !i || Math.ceil(DB.topics[i - 1].session / 3) !== Math.ceil(t.session / 3); ok(UI.isOpen(t.id) === first, t.id + (first ? ' should be open at the start' : ' should be closed at the start')); });
+  const last = (l, passed) => { const old = JSON.stringify(Store.get()); Store.set(s => { s.last = l; s.stage = Object.fromEntries(passed.map(p => [p, { pass: 1 }])); }); const n = UI.nextTopic(); Store.set(s => Object.assign(s, JSON.parse(old))); return n && n.id; };
+  ok(last('', []) === '4A', 'a new student should start at the first topic'); ok(last('q/s7-a4', []) === UI.byId['s7-a4'].topic, 'should carry on in the topic last visited'); ok(last('topic/7A', ['7A']) === '7B', 'should move on after a pass'); ok(last('topic/9C', ['9C', '4A']) === '4B', 'should go back to what was skipped'); ok(last('walk/dpia', ids) === undefined, 'nothing is left when all is passed');
+  Store.set(s => { s.stage['4A'] = { pass: 1 }; }); ok(UI.isOpen('4B') && !UI.isOpen('4C'), 'passing 4A should open 4B only'); Store.set(s => { delete s.stage['4A']; });
+});
+
 group('every page builds and every link works', () => {
-  const go = h => { ctx.location.hash = '#/' + h; ctx.APP.render(false); return main.innerHTML; }, done = {}, queue = ['', 'guide', 'path', 'bank', 'bank/objective/all', 'quiz/all', 'quiz/weak', 'drill', 'walks', 'mock', 'law', 'glossary', 'bookmarks', 'issues', 'search/consent', 'search/zzz'];
+  const go = h => { ctx.location.hash = '#/' + h; ctx.APP.render(false); return main.innerHTML; }, done = {}, queue = ['', 'guide', 'path', 'bank', 'bank/objective/all', 'quiz/all', 'quiz/weak', 'drill', 'drill/law', 'drill/theory', 'theory', 'walks', 'mock', 'law', 'glossary', 'bookmarks', 'issues', 'search/consent', 'search/zzz'];
   const crawl = () => { while (queue.length) { const h = queue.shift(); if (done[h]) continue; const x = go(h); done[h] = 1; ok(!/Page not found/.test(x), 'broken link: #/' + h); ok(!/undefined|NaN|\[object|\[\[/.test(x), 'broken text on #/' + h + ': ' + (x.match(/.{30}(undefined|NaN|\[object|\[\[).{20}/) || [''])[0]); ok((x.match(/<h1/g) || []).length === 1, 'page #/' + h + ' needs one main heading'); [...x.matchAll(/href="#\/([^"]*)"/g)].forEach(m => { if (!done[m[1]]) queue.push(m[1]); }); } };
   crawl();                                                              // first visit: later topics are closed
   Store.set(s => { DB.topics.forEach(t => { s.stage[t.id] = { open: 1, read: 1, pass: 1, best: 6 }; }); s.exam = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10); s.last = 'q/s8-a1'; s.marks['q/s8-a1'] = 1; const k = Core.makeMock(DB, 'long', 5, {}); s.mocks.push({ at: new Date().toISOString(), mock: k, ans: { obj: [0, null, 1], text: { '0a': '<b>x</b>' } }, ticks: { '0a': { 0: true } }, score: Core.scoreMock(k, { obj: [0, null, 1], theory: {} }), marked: true, used: 5 }); DB.mcqs.slice(0, 5).forEach(m => { s.mcq[m.id] = { n: 1, ok: 0, last: 0 }; }); });
   Object.keys(done).forEach(k => { delete done[k]; queue.push(k); }); DB.topics.forEach(t => queue.push('topic/' + t.id, 'test/' + t.id, 'quiz/' + t.id)); crawl();   // second visit: everything open, one paper saved
   DB.questions.forEach(q => ok(done['q/' + q.id], 'no page links to lesson ' + q.id)); DB.walks.forEach(w => ok(done['walk/' + w.id], 'no page links to walkthrough ' + w.id));
   ok(!/<b>x<\/b>/.test(go('review/0')) && /&lt;b&gt;x/.test(go('review/0')), 'typed text is not made safe on the review page');
-  ['nope', 'q/none', 'topic/99', 'review/77', 'constructor', '_questionList', 'walk/none', 'quiz/none'].forEach(h => ok(/Page not found/.test(go(h)), '#/' + h + ' should say page not found'));
+  ['nope', 'q/none', 'topic/99', 'review/77', 'constructor', '_questionList', 'walk/none', 'quiz/none', 'drill/none', 'drill/constructor'].forEach(h => ok(/Page not found/.test(go(h)), '#/' + h + ' should say page not found'));
   ok(!/<img/.test(go('search/' + encodeURIComponent('<img src=x>'))), 'search text is not made safe');
-  ['s.94', 'DPIA', 'deepfake', 'safe harbour', 'compatibility'].forEach(w => ok(/class="item"/.test(go('search/' + encodeURIComponent(w))), 'search finds nothing for ' + w));
+  ['s.94', 'DPIA', 'deepfake', 'safe harbour', 'compatibility', 'Panopticon', 'escalation memo', 'MICE', 'denial of injury'].forEach(w => ok(/class="item"/.test(go('search/' + encodeURIComponent(w))), 'search finds nothing for ' + w));
   console.log('     ' + Object.keys(done).length + ' different pages visited');
 });
 
@@ -163,5 +200,5 @@ group('colours are readable in both themes', () => {
   [['light', light], ['dark', dark]].forEach(([n, v]) => [['ink', 'bg'], ['ink', 'panel'], ['ink', 'soft'], ['ink', 'ok-soft'], ['ink', 'bad-soft'], ['ink', 'warn-soft'], ['muted', 'bg'], ['muted', 'panel'], ['muted', 'soft'], ['muted', 'ok-soft'], ['muted', 'bad-soft'], ['accent', 'bg'], ['accent', 'panel'], ['accent', 'soft'], ['accent', 'warn-soft'], ['accent-ink', 'accent'], ['ok', 'ok-soft'], ['bad', 'panel'], ['warn', 'warn-soft'], ['mark-ink', 'mark']].forEach(([a, b]) => { const x = lum(v[a]), y = lum(v[b]), r = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); ok(r >= 4.5, n + ': ' + a + ' on ' + b + ' has contrast ' + r.toFixed(2)); }));
 });
 
-console.log('\n' + (fails.length ? fails.length + ' PROBLEMS\n- ' + fails.slice(0, 40).join('\n- ') : 'ALL PASSED: ' + pass + ' checks, ' + DB.questions.length + ' lessons, ' + DB.mcqs.length + ' objective questions, ' + DB.laws.length + ' provisions, ' + DB.terms.length + ' terms'));
+console.log('\n' + (fails.length ? fails.length + ' PROBLEMS\n- ' + fails.slice(0, 40).join('\n- ') : 'ALL PASSED: ' + pass + ' checks, ' + DB.questions.length + ' lessons, ' + DB.mcqs.length + ' objective questions, ' + DB.laws.length + ' provisions, ' + DB.ideas.length + ' ideas, ' + DB.walks.length + ' walkthroughs, ' + DB.terms.length + ' terms'));
 process.exit(fails.length ? 1 : 0);
