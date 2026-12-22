@@ -1,0 +1,33 @@
+/* "Build it step by step": each step asks first, then fills in more of the table. set = [row, column, text] */
+WALK({ id: 'matrix', topic: '8B', title: 'Build a consequence matrix', src: 'Session 8, slides 12 and 13, activity 1',
+  story: 'An employee copies client files to a personal drive without authority. The files contain names and phone numbers. Then the employee deletes that day’s audit logs. No images are involved. The employer is not a CII owner.',
+  cols: ['Act', 'Criminal', 'Civil', 'Regulatory'], rows: 3,
+  steps: [
+    { ask: 'How many separate acts can you find in the story? List them.', hint: 'Look for the verbs. Taking what belongs to a client can stand apart from getting in.', set: [[0, 0, 'Copying files without authority'], [1, 0, 'Taking client data'], [2, 0, 'Deleting the audit logs']], why: 'Each act may break a different rule, so each needs its own row. The lecturer’s activity uses these same three.' },
+    { ask: 'Copying without authority: which criminal provision?', hint: 'It is the “door” section of the Cybersecurity Act.', set: [[0, 1, 'Act 1038 s.94, unlawful access']], why: 'The employee went beyond what they were allowed to do in the system.' },
+    { ask: 'Taking client data: which criminal provision? You need two Acts.', hint: 'One Act has the offence. The other carries it into electronic conduct.', set: [[1, 1, 'Act 29 s.124, applied by Act 772 s.107, stealing']], why: 'Section 107 is the bridge and section 124 is the offence.' },
+    { ask: 'Deleting the logs: which criminal provision?', hint: 'The logs are now useless.', set: [[2, 1, 'Act 29 s.172, causing unlawful damage']], why: 'Deleting on purpose damages or disrupts the system.' },
+    { ask: 'Now the civil column. What could the victim claim for each act?', hint: 'Civil law repairs a loss.', set: [[0, 2, 'Claim for loss by the affected person'], [1, 2, 'Claim for return or compensation'], [2, 2, 'Claim for compensation']], why: 'The company or the clients bring these claims. The State does not.' },
+    { ask: 'Last column. Who must be officially told, and why?', hint: 'The files hold names and phone numbers. Is the employer a CII owner?', set: [[0, 3, 'No CII report, because the employer is not a CII owner'], [1, 3, 'Breach notice, Act 843 s.31, because personal data was taken'], [2, 3, 'No separate report; keep a dated record of the deletion']], why: 'Section 31 is triggered by personal data. The 24-hour CII rule would apply only to a CII owner.' }
+  ] });
+WALK({ id: 'dpia', topic: '7B', title: 'Build a DPIA', src: 'Session 7, slides 15 and 16, activity 3',
+  story: 'A private clinic wants to send appointment reminders by SMS. Its first draft message says: “Dear Ama Mensah, your HIV clinic visit is tomorrow at 9:00.” Any staff member can open the list.',
+  cols: ['Step', 'What the clinic records'], rows: 5,
+  steps: [
+    { ask: 'Step 1: describe the processing. What data, why, and about whom?', hint: 'List only what the draft message uses.', set: [[0, 0, '1. Describe the processing'], [0, 1, 'Patients’ names, phone numbers, appointment times and visit reason, used to remind them of visits']], why: 'You cannot judge a system until you have written down what it does.' },
+    { ask: 'Step 2: could less data meet the same purpose? What would you remove?', hint: 'Does a reminder need the reason for the visit?', set: [[1, 0, '2. Necessity and proportionality'], [1, 1, 'Remove the visit reason. New message: “You have an appointment tomorrow at 9:00.”']], why: 'The reminder works just as well, and the most harmful fact is gone.' },
+    { ask: 'Step 3: what could still go wrong for the patient?', hint: 'Who else might see the phone? Who can open the list?', set: [[2, 0, '3. Risks to individuals'], [2, 1, 'A person sharing the phone learns of the visit; staff misuse the list; the list leaks']], why: 'A DPIA looks at harm to people, not harm to the clinic’s image.' },
+    { ask: 'Step 4: give one control for each risk.', hint: 'Match them one to one.', set: [[3, 0, '4. Measures'], [3, 1, 'Neutral wording and no clinic name; named access list with separate logins; encryption, and deletion after the visit']], why: 'Every control should answer a risk you have named.' },
+    { ask: 'Step 5: who signs, and when is it checked again?', hint: 'Who decides why and how the data is used?', set: [[4, 0, '5. Sign-off and review'], [4, 1, 'The clinic owner accepts the risk that is left; review in 12 months, or sooner if the system changes']], why: 'A named owner gives accountability. The review sends you back to step 3.' }
+  ] });
+WALK({ id: 'deepfake', topic: '9B', title: 'Handle a deepfake complaint', src: 'Session 9, slides 8, 9 and 28',
+  story: 'A student reports that an intimate deepfake of her is being shared in a class group. The person who posted it has messaged her: “Send me GH¢500 or I will post more.”',
+  cols: ['Question', 'Your finding'], rows: 6,
+  steps: [
+    { ask: 'What do you do in the first five minutes?', hint: 'Something could disappear or be changed.', set: [[0, 0, 'Preserve'], [0, 1, 'Save the original file, link, messages and times, unchanged. Do not forward it.']], why: 'The original is the anchor of the evidence chain.' },
+    { ask: 'What must you write down from now on?', hint: 'Think of the chain.', set: [[1, 0, 'Record'], [1, 1, 'Everyone who handles the file, with date and time']], why: 'This shows that nobody changed the evidence on the way.' },
+    { ask: 'It has been shared. Which section?', hint: '66, 67 or 68?', set: [[2, 0, 'The sharing'], [2, 1, 'Act 1038 s.67, non-consensual sharing of intimate image']], why: 'The slides treat section 67 as the core provision for intimate deepfakes.' },
+    { ask: 'He threatens to post more, and he wants money. Which two sections?', hint: 'Cut his message in half.', set: [[3, 0, 'The threat and the demand'], [3, 1, 'Act 1038 s.68 for the threat to distribute; s.66 for the demand for money']], why: 'One message can hold two wrongs.' },
+    { ask: 'She wants it removed. Which section deals with that?', hint: 'It is in the eighties.', set: [[4, 0, 'The remedy'], [4, 1, 'Act 1038 s.87, blocking and taking down illegal content; also a civil claim for damages']], why: 'Punishing him does not remove the image. She needs both.' },
+    { ask: 'What is the final step for the institution?', hint: 'The last two boxes of the evidence chain.', set: [[5, 0, 'Analyse and report'], [5, 1, 'A specialist examines a copy; the institution reports under its policy and the law, and supports the student']], why: 'Untrained analysis can spoil evidence, and silence would fail the student.' }
+  ] });
