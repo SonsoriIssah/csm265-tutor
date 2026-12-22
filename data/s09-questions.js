@@ -1,4 +1,4 @@
-QUESTION({ id: 's9-a1', session: 9, topic: '9A', kind: 'applied', src: 'Session 9, slide 31, question 1', also: ['Session 9, slide 26, row 1', 'Session 10, slide 21, question 3 (same idea in a contract clause)'], title: 'The freelancer keeps the code',
+QUESTION({ id: 's9-a1', session: 9, topic: '9A', kind: 'applied', src: 'Session 9, slide 31, question 1', also: ['Session 9, slide 26, row 1', 'Session 10, slide 21, third question (same idea in a contract clause)'], title: 'The freelancer keeps the code',
   text: 'A freelancer is paid by a company to write custom software, then holds on to the code. Who is the owner, and what should the contract have said?',
   ask: 'Who owns made-to-order software when the contract is silent, and which clause would have prevented the quarrel?',
   need: ['A <b>freelancer</b> works for clients under contracts, not as an employee.', '[[Bespoke software]] is software built to a client’s own specification.', '<b>To license</b> means to allow use while keeping ownership.'],

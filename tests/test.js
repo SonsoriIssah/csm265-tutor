@@ -52,10 +52,11 @@ group('every question has a full lesson', () => {
   });
   // every question slot on the slides must be covered once (typed by hand from the slides)
   const five = (s, k) => [1, 2, 3, 4, 5].map(i => 'slide ' + s + ', question ' + i).slice(0, k || 5);
-  const slots = { 4: [...five(17), ...five(18), 'slide 6, activity 1', 'slide 9, activity 2', 'slide 11, activity 3', 'slide 13, activity 4', 'slide 19'], 5: [...five(18), ...five(19), 'slide 10, activity 1', 'slide 14, activity 2', 'slide 15, activity 3', 'slide 20'], 6: [...five(21), ...five(22), 'slide 12, activity 1', 'slide 13, activity 2', 'slide 15, activity 3', 'slide 18, activity 4', 'slide 23'], 7: ['slide 19, question 1', 'slide 19, question 2', 'slide 19, question 3', 'slide 19, question 4', 'slide 19, question 5'], 8: [1, 2, 3, 4, 5].map(i => 'slide 18, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 19, question ' + i), ['activity 1', 'activity 2', 'activity 3', 'slide 20']), 9: [1, 2, 3, 4, 5].map(i => 'slide 31, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 32, question ' + i), ['slide 26, activity 1', 'activity 2', 'activity 3', 'activity 4', 'slide 33']) };
+  const slots = { 4: [...five(17), ...five(18), 'slide 6, activity 1', 'slide 9, activity 2', 'slide 11, activity 3', 'slide 13, activity 4', 'slide 19'], 5: [...five(18), ...five(19), 'slide 10, activity 1', 'slide 14, activity 2', 'slide 15, activity 3', 'slide 20'], 6: [...five(21), ...five(22), 'slide 12, activity 1', 'slide 13, activity 2', 'slide 15, activity 3', 'slide 18, activity 4', 'slide 23'], 7: ['slide 19, question 1', 'slide 19, question 2', 'slide 19, question 3', 'slide 19, question 4', 'slide 19, question 5'], 8: [1, 2, 3, 4, 5].map(i => 'slide 18, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 19, question ' + i), ['activity 1', 'activity 2', 'activity 3', 'slide 20']), 9: [1, 2, 3, 4, 5].map(i => 'slide 31, question ' + i).concat([1, 2, 3, 4].map(i => 'slide 32, question ' + i), ['slide 26, activity 1', 'activity 2', 'activity 3', 'activity 4', 'slide 33']),
+    10: [...five(21), ...five(22, 4), 'slide 11, activity 1', 'slide 15, activity 2', 'slide 17, activity 3', 'slide 23'], 11: [...five(26, 4), ...five(27, 3), 'slide 23, activity 1', 'slide 28'], 12: [...five(19, 4), ...five(20, 3), 'slide 9, activity 2', 'slide 16, activity 3', 'slide 21'] };
   Object.keys(slots).forEach(s => slots[s].forEach(x => { const hit = DB.questions.filter(q => [q.src].concat(q.also || []).some(y => y.startsWith('Session ' + s + ',') && y.includes(x))); ok(hit.length === 1, 'Session ' + s + ', ' + x + ' is covered by ' + hit.length + ' lessons'); }));
   DB.sessions.filter(s => s.ready).forEach(s => ok(slots[s.id], 'Session ' + s.id + ' is ready but has no hand-typed list of questions'));
-  DB.sessions.filter(s => s.ready).forEach(s => { const merged = DB.questions.filter(q => q.session === s.id && (q.also || []).some(a => a.startsWith('Session ' + s.id + ',') && /activity \d/.test(a))).length; const n = DB.questions.filter(q => q.session === s.id).length; ok(n + merged === s.count, 'Session ' + s.id + ' has ' + n + ' lessons and ' + merged + ' merged, but the slides have ' + s.count); });
+  DB.sessions.filter(s => s.ready).forEach(s => { const merged = DB.questions.filter(q => q.session === s.id && (q.also || []).some(a => a.startsWith('Session ' + s.id + ',') && /(activity|question) \d/.test(a))).length; const n = DB.questions.filter(q => q.session === s.id).length; ok(n + merged === s.count, 'Session ' + s.id + ' has ' + n + ' lessons and ' + merged + ' merged, but the slides have ' + s.count); });
 });
 
 group('objective questions', () => {
@@ -83,8 +84,10 @@ group('glossary links, tables and walkthroughs', () => {
   DB.questions.filter(q => q.flag).forEach(q => ok(DB.issues.some(i => i.ref === q.id || i.s === q.session), q.id + ' has a flag but is not on the problems page'));
 });
 
-// Typed by hand from Session 7 slides 3 to 10, Session 8 slides 5 to 10 and Session 9 slide 19. A second source for the law table.
-const SLIDES = { 'Constitution Art. 18(2)': /privacy/i, 'Act 843 s.3': /functions/i, 'Act 843 ss.17 to 26': /principles/i, 'Act 843 s.18(2)': /foreign data subject/i, 'Act 843 s.28': /security measures/i, 'Act 843 s.30': /processor/i, 'Act 843 s.31': /security compromises/i, 'Act 843 ss.32 and 35': /access/i, 'Act 843 ss.33 and 44': /correction/i, 'Act 843 s.39': /prevent processing/i, 'Act 843 s.41': /automated/i, 'Act 843 s.43': /compensation/i, 'Act 843 s.45(1)': /applies/i, 'Act 843 s.45(4)': /transit/i, 'Act 843 s.46': /register/i, 'Act 1038 s.35': /designation/i, 'Act 1038 s.39(1)': /24 hours/i, 'CSA directive s.5.3(d)': /72 hours/i, 'Act 1038 s.66': /^sexual extortion$/i, 'Act 1038 s.67': /non-consensual sharing/i, 'Act 1038 s.68': /threat to distribute/i, 'Act 1038 s.87': /blocking/i, 'Act 1038 s.94': /^unlawful access$/i, 'Act 772 s.107 with Act 29 s.124': /stealing/i, 'Act 29 s.172': /unlawful damage/i };
+// Typed by hand from Session 7 slides 3 to 10, Session 8 slides 5 to 10, Session 9 slide 19, Session 10 slides 4 to 6 and Session 12 slides 12 and 15. A second source for the law table.
+const SLIDES = { 'Constitution Art. 18(2)': /privacy/i, 'Act 843 s.3': /functions/i, 'Act 843 ss.17 to 26': /principles/i, 'Act 843 s.18(2)': /foreign data subject/i, 'Act 843 s.28': /security measures/i, 'Act 843 s.30': /processor/i, 'Act 843 s.31': /security compromises/i, 'Act 843 ss.32 and 35': /access/i, 'Act 843 ss.33 and 44': /correction/i, 'Act 843 s.39': /prevent processing/i, 'Act 843 s.41': /automated/i, 'Act 843 s.43': /compensation/i, 'Act 843 s.45(1)': /applies/i, 'Act 843 s.45(4)': /transit/i, 'Act 843 s.46': /register/i, 'Act 1038 s.35': /designation/i, 'Act 1038 s.39(1)': /24 hours/i, 'CSA directive s.5.3(d)': /72 hours/i, 'Act 1038 s.66': /^sexual extortion$/i, 'Act 1038 s.67': /non-consensual sharing/i, 'Act 1038 s.68': /threat to distribute/i, 'Act 1038 s.87': /blocking/i, 'Act 1038 s.94': /^unlawful access$/i, 'Act 772 s.107 with Act 29 s.124': /stealing/i, 'Act 29 s.172': /unlawful damage/i,
+  'Act 843 s.1': /establishment.*commission/i, 'Act 843 s.20(2)': /^consent, justification and objection$/i, 'Act 843 s.37': /^processing of special personal data prohibited$/i, 'Act 843 s.75': /^enforcement notice$/i, 'Act 843 s.95': /^general penalty$/i,
+  'Act 690 s.1(1)(h)': /software/i, 'Act 690 s.5(a)': /exclusive right to reproduce/i, 'Act 690 s.12': /life plus 70 years/i, 'Act 657 s.1': /invention/i, 'Act 657 s.2(b)': /business.*mental.*games.*excluded/i, 'Act 657 s.12(1)': /20 years from filing/i, 'Act 664 s.1': /trade mark/i, 'Act 664 s.10': /10 years/i, 'Act 664 s.11': /renewal/i };
 group('law table against the slides', () => {
   ok(DB.laws.length === Object.keys(SLIDES).length, 'the law table and the hand-typed list differ in length');
   DB.laws.forEach(l => { const e = SLIDES[Core.lawLabel(l)]; ok(e && e.test(l.head), Core.lawLabel(l) + ' has an unexpected heading: ' + l.head); ok(T(l.topic) && l.src && l.why, l.id + ' is incomplete'); l.near.forEach(n => { const o = DB.laws.find(x => x.id === n); ok(o && o.near.includes(l.id), l.id + ' and ' + n + ' are not marked as close to each other'); }); });
@@ -108,22 +111,34 @@ group('law drill: 6,000 random stories', () => {
     pass++;
   }
   ok(Object.keys(seen).length === DB.laws.filter(l => l.cases).length, 'some provisions never appear in the drill');
+  // the two halves of the drill must not mix, and together they must hold everything
+  const a = Core.lawSet(DB.laws, '7-9'), b = Core.lawSet(DB.laws, '10-12');
+  ok(a.length + b.length === DB.laws.length && !a.some(l => b.includes(l)) && a.every(l => T(l.topic).session < 10) && Core.lawSet(DB.laws, '').length === DB.laws.length, 'the sets of provisions overlap or lose something');
+  [a, b].forEach((set, k) => { ok(set.filter(l => l.cases).length >= 10, 'set ' + k + ' is too small for ten different stories'); for (let s = 0; s < 1500; s++) { const d = Core.drillItem(set, Core.rng(s * 4049 + 7)); ok(d.one.length === 4 && new Set(d.two.map(x => x.t)).size === 4 && d.one.every(x => set.some(l => Core.lawLabel(l) === x.t)), 'set ' + k + ' seed ' + s + ' is badly built'); } });
 });
 
-// Typed by hand from Session 4 slides 4, 7, 10 and 12, Session 5 slides 9, 11 and 13, and Session 6 slides 6, 8 and 10. A second source for the theory sheet.
+// Typed by hand from Session 4 slides 4, 7, 10 and 12, Session 5 slides 9, 11 and 13, Session 6 slides 6, 8 and 10, Session 10 slides 3, 7, 8, 9 and 16,
+// Session 11 slides 5, 7, 14, 15, 19 and 24, and Session 12 slides 4, 5, 8 and 14. A second source for the ideas sheet.
 const FAMILIES = { tpb: ['Attitude', 'Subjective norm', 'Perceived behavioural control'], rat: ['Motivated offender', 'Suitable target', 'Absence of a capable guardian'], rct: ['effort', 'reward', 'risk'], stt: ['Suppressed tendencies', 'Cyberspace features', 'Movement between spaces'], neut: ['Denial of responsibility', 'Denial of injury', 'Denial of the victim', 'Condemnation of the condemners', 'Appeal to higher loyalties'], fraud: ['Pressure', 'Opportunity', 'Rationalisation'],
   theory: ['Theory of Planned Behaviour=Shape attitudes, norms and perceived control', 'Routine Activity Theory=Break one element, such as adding a guardian', 'Rational Choice Theory=Raise effort and detection; reduce reward', 'Space Transition Theory=Monitor transitions such as remote access', 'Panopticon=Disclosed and proportionate monitoring', 'Neutralisation Theory=Challenge excuses in policy and training', 'Fraud Triangle=Relieve pressure, cut opportunity, counter excuses'],
   mice: ['Money=Does the problem statement consider financial pressure?', 'Ideology=Are all alternatives given a fair hearing?', 'Compromise=Is anyone being pressured, and is a safe route open?', 'Ego=Is the decision driven by recognition rather than duty?'], tests: ['Harm=Who is harmed, and how badly?', 'Publicity=Would I be comfortable if this were reported?', 'Code=Which ACM points apply, and does the option meet them?', 'Fairness=Who bears the cost, and who gains?'],
-  grid: ['High power, high interest=Manage closely', 'High power, low interest=Keep satisfied', 'Low power, high interest=Keep informed', 'Low power, low interest=Monitor'] };
-group('theory sheet against the slides', () => {
+  grid: ['High power, high interest=Manage closely', 'High power, low interest=Keep satisfied', 'Low power, high interest=Keep informed', 'Low power, low interest=Monitor'],
+  ip: ['Copyright=Act 690: the author’s life plus 70 years', 'Patent=Act 657: 20 years from filing', 'Trade mark=Act 664: 10 years, renewable', 'Contract and data protection law'], lic: ['Permissive=Keep the notices', 'Weak copyleft=Keep your changes to the library itself open', 'Strong copyleft=Release the derivatives that you distribute on the same terms', 'No licence=Ask for permission, or replace'],
+  hack: ['Pre-existing code and libraries=Licence audit before the event', 'Code written during the event=A clear ownership clause', 'Ideas and prototypes=A confidentiality clause', 'App or brand name=Search the register first', 'Data supplied or used=Data-use terms'],
+  branch: ['Machine learning=Learns patterns from data', 'Deep learning=Learns with many-layer neural networks', 'Natural language processing=Understands and generates language', 'Computer vision=Interprets images and video', 'Robotics=Acts in the physical world', 'Generative AI=Creates new text, images, audio or video', 'Expert system=Follows rules written by people'],
+  learn: ['Supervised=From examples that already carry the right answer', 'Unsupervised=Finds groups in data with no labels', 'Reinforcement=From rewards and penalties over many trials'], bias: ['Historical bias=Past unfairness', 'Representation bias=A group is under-present', 'Measurement bias=A proxy misstates the real target', 'Deployment bias=Used in a setting that its designers did not test'],
+  theme: ['Bias=Fairness and non-discrimination', 'Accountability=Responsibility and accountability', 'Privacy=Right to privacy and data protection', 'Transparency=Transparency and explainability'], actor: ['Developer=Test, document and fix the model', 'Deployer=Check that it fits', 'User=Use the output within its limits; escalate doubts'],
+  nist: ['Govern=Set policies, roles and accountability for AI risk', 'Map=Understand the context, purpose and affected people', 'Measure=Assess performance, bias and reliability', 'Manage=Act on risks: mitigate, monitor, and record decisions'], instr: ['UNESCO=Not binding (2021): shared global values', 'OECD=Not binding (2019, updated 2024): policy design', 'NIST=Voluntary (2023): a risk process', 'ISO/IEC 42001=Management standard (2023)', 'EU AI Act=Binding in the EU (2024): risk tiers', 'AU Continental AI Strategy=Policy framework (2024): African context'],
+  tier: ['Unacceptable=Prohibited', 'High=Strict controls and documentation', 'Limited=Tell people', 'Minimal=No new duties'], role: ['Data controller=Decides why and how personal data is processed', 'Data processor=Processes data on the controller’s instructions', 'AI developer=Builds and tests the model', 'Affected person=Holds rights to object, to access and to compensation'] };
+group('ideas sheet against the slides', () => {
   ok(DB.fams.length === Object.keys(FAMILIES).length, 'the families and the hand-typed list differ in number');
   DB.fams.forEach(f => { const own = DB.ideas.filter(x => x.fam === f.id), want = FAMILIES[f.id] || []; ok(own.length === want.length, f.id + ' has ' + own.length + ' members, the slides have ' + want.length); want.forEach((w, i) => { const [n, fix] = w.split('='); ok(own[i] && own[i].name.toLowerCase().includes(n.toLowerCase()), f.id + ' member ' + (i + 1) + ' should be ' + n); if (fix) ok(own[i].fix.startsWith(fix), n + ' is matched with “' + own[i].fix + '”'); }); ok(T(f.topic) && f.ask && f.ask2 && f.col2, f.id + ' is incomplete');
     own.forEach(x => { ok(x.why && x.src.startsWith('Session ' + T(f.topic).session + ',') && x.cases.length >= 2, x.id + ' is incomplete'); x.near.forEach(n => { const o = DB.ideas.find(y => y.id === n); ok(o && o.fam === x.fam && o.near.includes(x.id), x.id + ' and ' + n + ' are not marked as close to each other'); }); ok(own.length - 1 - x.near.length + f.decoys.length >= 3, x.id + ' cannot get three wrong options'); }); });
 });
-group('theory drill: 8,000 random stories', () => {
+group('ideas drill: 12,000 random stories', () => {
   const seen = {}, esc = c => c.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[AODN]\}/g, '.+?'), pats = DB.ideas.flatMap(x => x.cases.map(c => [x, new RegExp('^' + esc(c) + '$')]));
-  for (let s = 0; s < 8000; s++) {
-    const set = [0, 4, 5, 6][s % 4], d = Core.ideaItem(DB, Core.rng(s * 6151 + 2), {}, set), bad = m => fails.length < 40 && fails.push('theory seed ' + s + ': ' + m); seen[d.key] = 1;
+  for (let s = 0; s < 12000; s++) {
+    const set = [0, 4, 5, 6, 10, 11, 12][s % 7], d = Core.ideaItem(DB, Core.rng(s * 6151 + 2), {}, set), bad = m => fails.length < 40 && fails.push('theory seed ' + s + ': ' + m); seen[d.key] = 1;
     [d.one, d.two].forEach(o => { if (o.length !== 4 || new Set(o.map(x => x.t)).size !== 4) bad('options are not four different ones'); if (o.filter(x => x.ok).length !== 1) bad('not exactly one right answer'); });
     if (/[{}]/.test(d.story) || !/^[A-Z“]/.test(d.story) || /[a-z,] (A|An) /.test(d.story)) bad('unfilled story, or a wrong capital letter: ' + d.story);
     // independent answer: find the idea whose story pattern matches, without using the ok flags
@@ -136,33 +151,60 @@ group('theory drill: 8,000 random stories', () => {
   ok(Object.keys(seen).length === DB.ideas.length, 'some ideas never appear in the drill');
 });
 
+group('fairness audit: 4,000 random tables counted person by person', () => {
+  // independent method: write down every single person as [group, truth, model], then count. No percentage formula is shared with the site.
+  const share = (list, test) => { let n = 0; list.forEach(x => { if (test(x)) n++; }); return Math.round(1000 * n / list.length) / 10; };
+  for (let s = 0; s < 4000; s++) {
+    const level = 1 + s % 2, x = Core.auditItem(Core.rng(s * 3571 + 11), level), [A, B] = x.groups, parts = Core.auditParts(x), bad = m => fails.length < 40 && fails.push('audit seed ' + s + ': ' + m), people = [];
+    [A, B].forEach(g => { const put = (n, truth, model) => { for (let i = 0; i < n; i++) people.push([g.name, truth, model]); }; if (level === 2) { put(g.tp, 1, 1); put(g.fn, 1, 0); put(g.fp, 0, 1); put(g.tn, 0, 0); } else { put(g.right, 1, 1); put(g.n - g.right, 1, 0); } });
+    const of = g => people.filter(p => p[0] === g.name), right = p => p[1] === p[2]; let want;
+    if (level === 2) want = [share(of(A).filter(p => p[1]), p => !p[2]), share(of(B).filter(p => p[1]), p => !p[2]), share(of(A).filter(p => !p[1]), p => p[2]), share(of(B).filter(p => !p[1]), p => p[2])];
+    else { const a = share(of(A), right), b = share(of(B), right), all = share(people, right); want = [a, b, all, Math.round(10 * (all - Math.min(a, b))) / 10]; }
+    if (A.name === B.name || [A, B].some(g => [g.n, g.right].concat(level === 2 ? [g.tp, g.fn, g.fp, g.tn] : []).some(v => !Number.isInteger(v) || v < 1))) bad('a count is not a whole number');
+    if (parts.length !== 4 || parts.some((p, i) => p.ans !== want[i])) bad('answers ' + parts.map(p => p.ans) + ' but the count gives ' + want);
+    if (parts.some(p => !Number.isInteger(p.ans) || !p.work || !p.label)) bad('an answer is not whole, or has no working');
+    // the working that is shown must itself give the answer
+    parts.forEach(p => { const e = p.work.split(' = ').pop().replace(/÷/g, '/').replace(/−/g, '-'); if (!/^[\d+\-/(). ]+$/.test(e) || Math.abs((p.unit === '%' ? 100 : 1) * Function('return ' + e)() - p.ans) > 0.05) bad('the working “' + p.work + '” does not give ' + p.ans); });
+    const say = Core.auditMeaning(x); if (level === 1 ? !say.includes('for ' + (want[0] < want[1] ? A : B).name + ' the model is right in only ' + Math.min(want[0], want[1]) + '%') : !(say.includes('“' + (want[0] > want[1] ? A : B).name + '”, more people who are really') && say.includes('“' + (want[2] > want[3] ? A : B).name + '”, more people get a wrong “yes”'))) bad('the explanation names the wrong group: ' + say);
+    pass++;
+  }
+  for (let s = 0; s < 2000; s++) { // the objective form, read back from its own words
+    const q = Core.auditMcq(Core.rng(s * 17 + 4)), n = [...q.q.matchAll(/right in (\d+) of (\d+) cases/g)].map(m => [+m[1], +m[2]]), want = Math.round(100 * (n[0][0] + n[1][0]) / (n[0][1] + n[1][1])) + '%';
+    ok(q.opts.length === 4 && new Set(q.opts.map(o => o.t)).size === 4 && q.opts.filter(o => o.ok).length === 1 && q.opts.find(o => o.ok).t === want && T(q.topic), 'audit question ' + s + ' is wrong: ' + q.q);
+  }
+  const ex = ctx.EX;   // the very example that the notes, the lesson and the walkthrough print
+  ok(ex.groups[0].acc === 95 && ex.groups[1].acc === 78 && ex.overall === 92 && ex.hidden === 14 && ex.between === 17, 'the worked example no longer fits slide 18');
+  [T('11B').sections.map(s => s.body).join(' '), JSON.stringify(Q('s11-a4')), JSON.stringify(UI.walk.audit)].forEach((x, i) => ['1330', '1400', '234', '300', '1564', '1700', '95', '78', '92'].forEach(v => ok(x.includes(v), 'place ' + (i + 1) + ' that shows the worked example does not contain ' + v)));
+  ['92', '92%', ' 92.0 ', '92,0', '92.3'].forEach(v => ok(Core.numberOk(v, 92), 'should accept ' + v)); ['91', '93', '9', '920', '', 'abc', '91.4'].forEach(v => ok(!Core.numberOk(v, 92), 'should reject ' + v)); ok(Core.numberOk('−14 points', 14), 'should accept a minus sign on a gap');
+});
+
 group('typed citations', () => {
-  const good = { cy94: ['Act 1038 s.94', 'section 94 of the Cybersecurity Act, 2020 (Act 1038)', 'ACT 1038 S 94', 'cybersecurity act 94'], dp17: ['Act 843 ss.17 to 26', 'Act 843 s.20'], dp454: ['Act 843 s.45(4)', 'act 843 s 45 (4)'], st107: ['Act 772 s.107', 'Act 29 s.124', 'Act 29 s.124 via Act 772 s.107'], con18: ['Article 18(2)', 'Constitution art 18(2)'], csa72: ['CSA directive s.5.3(d)'], dp32: ['Act 843 s.32', 'Act 843 ss.32 and 35'], cy39: ['Act 1038 s.39(1)', 'Act 1038 s.39'] };
-  const bad = { cy94: ['Act 1038 s.66', 'Act 843 s.94', 's.94', '', 'Act 1038', 'Act 1038 s.94 and s.66'], st107: ['Act 29 s.107', 'Act 772 s.124', 'Act 29 s.172'], dp454: ['Act 843 s.45(1)'], cd172: ['Act 29 s.124'] };
+  const good = { cy94: ['Act 1038 s.94', 'section 94 of the Cybersecurity Act, 2020 (Act 1038)', 'ACT 1038 S 94', 'cybersecurity act 94'], dp17: ['Act 843 ss.17 to 26', 'Act 843 s.20'], dp454: ['Act 843 s.45(4)', 'act 843 s 45 (4)'], st107: ['Act 772 s.107', 'Act 29 s.124', 'Act 29 s.124 via Act 772 s.107'], con18: ['Article 18(2)', 'Constitution art 18(2)'], csa72: ['CSA directive s.5.3(d)'], dp32: ['Act 843 s.32', 'Act 843 ss.32 and 35'], cy39: ['Act 1038 s.39(1)', 'Act 1038 s.39'], cr1: ['Act 690 s.1(1)(h)', 'Copyright Act s.1(1)(h)', 'Act 690 section 1'], cr12: ['copyright act, 2005 (Act 690), section 12'], pa2: ['Act 657 s.2(b)', 'patents act s 2 (b)'], pa12: ['Act 657 s.12(1)', 'Act 657 s.12'], tm10: ['Trade Marks Act s.10', 'trademark act 664 s.10'], dp20: ['Act 843 s.20(2)'], dp75: ['data protection act s.75'] };
+  const bad = { cy94: ['Act 1038 s.66', 'Act 843 s.94', 's.94', '', 'Act 1038', 'Act 1038 s.94 and s.66'], st107: ['Act 29 s.107', 'Act 772 s.124', 'Act 29 s.172'], dp454: ['Act 843 s.45(1)'], cd172: ['Act 29 s.124'], cr12: ['Act 657 s.12', 'Act 690 s.70'], pa12: ['Act 690 s.12', 'Act 657 s.20'], tm10: ['Act 657 s.10', 'Act 664 s.11'], dp20: ['Act 843 s.41'] };
   const L = id => DB.laws.find(l => l.id === id), full = (t, id) => { const r = Core.checkCite(t, L(id), DB.laws); return r.act && r.sec; };
   Object.keys(good).forEach(id => good[id].forEach(t => ok(full(t, id), 'should accept “' + t + '” for ' + id)));
   Object.keys(bad).forEach(id => bad[id].forEach(t => ok(!full(t, id), 'should reject “' + t + '” for ' + id)));
-  DB.laws.forEach(a => DB.laws.forEach(b => { const r = full(Core.lawLabel(b), a.id); if (a === b) ok(r, 'rejects its own label: ' + a.id); else if (!(a.id === 'dp17' && b.id === 'dp18')) ok(!r, Core.lawLabel(b) + ' is accepted for ' + a.id); }));
+  DB.laws.forEach(a => DB.laws.forEach(b => { const r = full(Core.lawLabel(b), a.id); if (a === b) ok(r, 'rejects its own label: ' + a.id); else if (!(a.id === 'dp17' && /^dp(18|20)$/.test(b.id))) ok(!r, Core.lawLabel(b) + ' is accepted for ' + a.id); }));
 });
 
 group('mock exam: 1,000 random papers', () => {
-  const SPEC = { short: { obj: 10, law: 2, idea: 1, theory: 1, total: 25 }, long: { obj: 20, law: 3, idea: 3, theory: 3, total: 65 } };
+  const SPEC = { short: { obj: 10, law: 2, idea: 1, theory: 1, total: 25 }, long: { obj: 20, law: 3, idea: 3, audit: 1, theory: 3, total: 65 } };
   for (let s = 0; s < 1000; s++) {
     const mode = s % 2 ? 'long' : 'short', e = SPEC[mode], k = Core.makeMock(DB, mode, s * 104729 + 3, {}), bad = m => fails.length < 40 && fails.push(mode + ' paper ' + s + ': ' + m);
     if (k.obj.length !== e.obj || k.theory.length !== e.theory || k.total !== e.total) bad('wrong size or total');
     if (new Set(k.obj.map(o => o.id)).size !== e.obj) bad('repeats an objective question');
-    if (k.obj.filter(o => o.id.startsWith('law-')).length !== e.law || k.obj.filter(o => o.id.startsWith('idea-')).length !== e.idea) bad('wrong number of law or theory stories');
+    if (k.obj.filter(o => o.id.startsWith('law-')).length !== e.law || k.obj.filter(o => o.id.startsWith('idea-')).length !== e.idea || k.obj.filter(o => o.id.startsWith('audit-')).length !== (e.audit || 0)) bad('wrong number of law, idea or audit items');
     if (new Set(k.theory.map(t => Q(t.a).session)).size !== e.theory || k.theory.some(t => Q(t.a).session !== Q(t.b).session || Q(t.a).kind !== 'applied' || Q(t.b).kind !== 'critical')) bad('written questions are badly matched');
     if (JSON.stringify(k) !== JSON.stringify(Core.makeMock(DB, mode, s * 104729 + 3, {}))) bad('the same seed gives another paper');
     // score random answers twice: once with the site's code, once with separate code that looks the answers up in the content
     const r = Core.rng(s + 5), ans = { obj: k.obj.map(() => r() < 0.1 ? null : Math.floor(r() * 4)), theory: {} }; let sum = 0, n = 0;
     k.theory.forEach((t, i) => ['a', 'b'].forEach(p => { const x = Math.floor(r() * (p === 'a' ? 6 : 11)); ans.theory[i + p] = x; sum += x; }));
-    k.obj.forEach((o, i) => { if (ans.obj[i] === null) return; const chosen = o.opts[ans.obj[i]].t, m = DB.mcqs.find(x => x.id === o.id), l = DB.laws.find(x => 'law-' + x.id === o.id), d = DB.ideas.find(x => 'idea-' + x.id === o.id); if (chosen === (m ? m.opts[0][0] : l ? l.act + ' ' + l.sec : d.name)) n++; });
+    k.obj.forEach((o, i) => { if (ans.obj[i] === null) return; const chosen = o.opts[ans.obj[i]].t, m = DB.mcqs.find(x => x.id === o.id), l = DB.laws.find(x => 'law-' + x.id === o.id), d = DB.ideas.find(x => 'idea-' + x.id === o.id), g = [...o.q.matchAll(/right in (\d+) of (\d+) cases/g)]; if (chosen === (m ? m.opts[0][0] : l ? l.act + ' ' + l.sec : d ? d.name : Math.round(100 * (+g[0][1] + +g[1][1]) / (+g[0][2] + +g[1][2])) + '%')) n++; });
     const sc = Core.scoreMock(k, ans); if (sc.obj !== n || sc.got !== n + sum || sc.pct !== Math.round((n + sum) / e.total * 100)) bad('score differs from the independent one');
     pass++;
   }
   // a second paper should prefer questions that were not in the first
-  for (let s = 0; s < 100; s++) { const a = Core.makeMock(DB, 'long', s, {}), seen = {}; a.obj.forEach(o => { seen[o.id] = 1; }); a.theory.forEach(t => { seen[t.a] = seen[t.b] = 1; }); const b = Core.makeMock(DB, 'long', s + 9999, seen); ok(!b.obj.some(o => !/^(law|idea)-/.test(o.id) && seen[o.id]) && !b.theory.some(t => seen[t.a] || seen[t.b]), 'paper ' + s + ' repeats questions while unseen ones remain'); }
+  for (let s = 0; s < 100; s++) { const a = Core.makeMock(DB, 'long', s, {}), seen = {}; a.obj.forEach(o => { seen[o.id] = 1; }); a.theory.forEach(t => { seen[t.a] = seen[t.b] = 1; }); const b = Core.makeMock(DB, 'long', s + 9999, seen); ok(!b.obj.some(o => !/^(law|idea|audit)-/.test(o.id) && seen[o.id]) && !b.theory.some(t => seen[t.a] || seen[t.b]), 'paper ' + s + ' repeats questions while unseen ones remain'); }
   const spread = [0, 0, 0, 0]; for (let s = 0; s < 4000; s++) spread[Core.rightIndex(Core.dealMcq(DB.mcqs[s % DB.mcqs.length], Core.rng(s * 31)))]++; ok(spread.every(x => x > 850 && x < 1150), 'the right answer favours one letter: ' + spread);
 });
 
@@ -176,12 +218,12 @@ group('order of study', () => {
   const ids = DB.topics.map(t => t.id); ok(ids.join() === ids.slice().sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b)).join(), 'topics are out of order');
   DB.topics.forEach((t, i) => { const first = !i || Math.ceil(DB.topics[i - 1].session / 3) !== Math.ceil(t.session / 3); ok(UI.isOpen(t.id) === first, t.id + (first ? ' should be open at the start' : ' should be closed at the start')); });
   const last = (l, passed) => { const old = JSON.stringify(Store.get()); Store.set(s => { s.last = l; s.stage = Object.fromEntries(passed.map(p => [p, { pass: 1 }])); }); const n = UI.nextTopic(); Store.set(s => Object.assign(s, JSON.parse(old))); return n && n.id; };
-  ok(last('', []) === '4A', 'a new student should start at the first topic'); ok(last('q/s7-a4', []) === UI.byId['s7-a4'].topic, 'should carry on in the topic last visited'); ok(last('topic/7A', ['7A']) === '7B', 'should move on after a pass'); ok(last('topic/9C', ['9C', '4A']) === '4B', 'should go back to what was skipped'); ok(last('walk/dpia', ids) === undefined, 'nothing is left when all is passed');
+  ok(last('', []) === '4A', 'a new student should start at the first topic'); ok(last('q/s7-a4', []) === UI.byId['s7-a4'].topic, 'should carry on in the topic last visited'); ok(last('topic/7A', ['7A']) === '7B', 'should move on after a pass'); ok(last('topic/9C', ['9C', '4A']) === '10A', 'should go on to the next part'); ok(last('topic/12C', ['12C', '4A']) === '4B', 'should go back to what was skipped'); ok(last('walk/dpia', ids) === undefined, 'nothing is left when all is passed');
   Store.set(s => { s.stage['4A'] = { pass: 1 }; }); ok(UI.isOpen('4B') && !UI.isOpen('4C'), 'passing 4A should open 4B only'); Store.set(s => { delete s.stage['4A']; });
 });
 
 group('every page builds and every link works', () => {
-  const go = h => { ctx.location.hash = '#/' + h; ctx.APP.render(false); return main.innerHTML; }, done = {}, queue = ['', 'guide', 'path', 'bank', 'bank/objective/all', 'quiz/all', 'quiz/weak', 'drill', 'drill/law', 'drill/theory', 'theory', 'walks', 'mock', 'law', 'glossary', 'bookmarks', 'issues', 'search/consent', 'search/zzz'];
+  const go = h => { ctx.location.hash = '#/' + h; ctx.APP.render(false); return main.innerHTML; }, done = {}, queue = ['', 'guide', 'path', 'bank', 'bank/objective/all', 'quiz/all', 'quiz/weak', 'drill', 'drill/law', 'drill/theory', 'drill/audit', 'theory', 'walks', 'mock', 'law', 'glossary', 'bookmarks', 'issues', 'search/consent', 'search/zzz'];
   const crawl = () => { while (queue.length) { const h = queue.shift(); if (done[h]) continue; const x = go(h); done[h] = 1; ok(!/Page not found/.test(x), 'broken link: #/' + h); ok(!/undefined|NaN|\[object|\[\[/.test(x), 'broken text on #/' + h + ': ' + (x.match(/.{30}(undefined|NaN|\[object|\[\[).{20}/) || [''])[0]); ok((x.match(/<h1/g) || []).length === 1, 'page #/' + h + ' needs one main heading'); [...x.matchAll(/href="#\/([^"]*)"/g)].forEach(m => { if (!done[m[1]]) queue.push(m[1]); }); } };
   crawl();                                                              // first visit: later topics are closed
   Store.set(s => { DB.topics.forEach(t => { s.stage[t.id] = { open: 1, read: 1, pass: 1, best: 6 }; }); s.exam = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10); s.last = 'q/s8-a1'; s.marks['q/s8-a1'] = 1; const k = Core.makeMock(DB, 'long', 5, {}); s.mocks.push({ at: new Date().toISOString(), mock: k, ans: { obj: [0, null, 1], text: { '0a': '<b>x</b>' } }, ticks: { '0a': { 0: true } }, score: Core.scoreMock(k, { obj: [0, null, 1], theory: {} }), marked: true, used: 5 }); DB.mcqs.slice(0, 5).forEach(m => { s.mcq[m.id] = { n: 1, ok: 0, last: 0 }; }); });
@@ -190,7 +232,7 @@ group('every page builds and every link works', () => {
   ok(!/<b>x<\/b>/.test(go('review/0')) && /&lt;b&gt;x/.test(go('review/0')), 'typed text is not made safe on the review page');
   ['nope', 'q/none', 'topic/99', 'review/77', 'constructor', '_questionList', 'walk/none', 'quiz/none', 'drill/none', 'drill/constructor'].forEach(h => ok(/Page not found/.test(go(h)), '#/' + h + ' should say page not found'));
   ok(!/<img/.test(go('search/' + encodeURIComponent('<img src=x>'))), 'search text is not made safe');
-  ['s.94', 'DPIA', 'deepfake', 'safe harbour', 'compatibility', 'Panopticon', 'escalation memo', 'MICE', 'denial of injury'].forEach(w => ok(/class="item"/.test(go('search/' + encodeURIComponent(w))), 'search finds nothing for ' + w));
+  ['s.94', 'DPIA', 'deepfake', 'safe harbour', 'compatibility', 'Panopticon', 'escalation memo', 'MICE', 'denial of injury', 'copyleft', 'hallucination', 'Gender Shades', 'triage', 'moral rights', 'Act 657', 'enforcement notice', 'NIST'].forEach(w => ok(/class="item"/.test(go('search/' + encodeURIComponent(w))), 'search finds nothing for ' + w));
   console.log('     ' + Object.keys(done).length + ' different pages visited');
 });
 

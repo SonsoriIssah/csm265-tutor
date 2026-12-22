@@ -1,4 +1,4 @@
-/* Ideas that students mix up, in families. The theory drill, the theory sheet and the mock exam all read from here.
+/* Ideas that students mix up, in families. The ideas drill, the ideas sheet and the mock exam all read from here.
    FAM: ask = part 1 question, ask2 = part 2 question, col2 = heading for the "fix" column, decoys = [name, fix, why it is wrong] for families of three.
    IDEA: near = members of the same family that could also be argued for its stories; the drill never offers those as wrong answers. */
 FAM({ id: 'tpb', topic: '4A', name: 'Theory of Planned Behaviour: three predictors', ask: 'Which predictor in the Theory of Planned Behaviour does this show most clearly?', ask2: 'Which control works on that predictor?', col2: 'Control that works on it',
@@ -103,3 +103,130 @@ IDEA({ id: 'grid3', fam: 'grid', name: 'Low power, high interest', fix: 'Keep in
   cases: ['Students worry a lot about the new system, but have no vote on it.', 'Customers of {O} care deeply about their data, but cannot change the plan.'] });
 IDEA({ id: 'grid4', fam: 'grid', name: 'Low power, low interest', fix: 'Monitor, and reassess at each step', src: 'Session 6, slide 8', near: [], why: 'They can hardly change the outcome, and it matters little to them.',
   cases: ['The shop that sells printer paper to {O} cannot affect the plan and does not care about it.', 'A visitor who used the guest Wi-Fi once has no say in the project and no interest in it.'] });
+FAM({ id: 'ip', topic: '10A', name: 'Which right protects this part?', ask: 'Which kind of protection fits this best?', ask2: 'What goes with that protection?', col2: 'Act and term, or what to check', decoys: [] });
+IDEA({ id: 'ip1', fam: 'ip', name: 'Copyright', fix: 'Act 690: the author’s life plus 70 years', src: 'Session 10, slides 3 and 7', near: [], why: 'It is something <b>written</b> or drawn. Copyright protects the expression.',
+  cases: ['{N} writes the source code of a school app.', '{N} wrote every word of the help pages for an app.'] });
+IDEA({ id: 'ip2', fam: 'ip', name: 'Patent', fix: 'Act 657: 20 years from filing', src: 'Session 10, slides 3 and 7', near: [], why: 'It is a new <b>technical</b> product or process.',
+  cases: ['{N} invents a process that makes phone batteries last twice as long.', 'A team builds a new kind of sensor that finds water under dry soil.'] });
+IDEA({ id: 'ip3', fam: 'ip', name: 'Trade mark', fix: 'Act 664: 10 years, renewable', src: 'Session 10, slides 3 and 7', near: [], why: 'It is a <b>sign</b> that tells customers whose goods or services these are.',
+  cases: ['A delivery service wants to stop others from using its brand name.', 'Customers know a taxi app by one special word, and a rival has begun to use that word.'] });
+IDEA({ id: 'ip4', fam: 'ip', name: 'Contract and data protection law', fix: 'Check the terms, the consent and the purpose', src: 'Session 10, slide 7', near: [], why: 'It is a <b>dataset</b>. The slide points to the contract and to data protection law.',
+  cases: ['A partner sends {O} a dataset of {D}.', 'A team wants to use a file with the phone numbers of 5,000 farmers.'] });
+
+FAM({ id: 'lic', topic: '10B', name: 'Open-source licences: families, and no licence', ask: 'Which licence situation is this?', ask2: 'What must you do?', col2: 'What you must do', decoys: [] });
+IDEA({ id: 'lic1', fam: 'lic', name: 'Permissive', fix: 'Keep the notices; your own code may stay closed', src: 'Session 10, slide 8', near: [], why: 'MIT, BSD and Apache 2.0 are permissive. They ask for the notices, and little more.',
+  cases: ['{N} puts an MIT library into a closed product.', 'A library may be used in any product, as long as its notice is kept.'] });
+IDEA({ id: 'lic2', fam: 'lic', name: 'Weak copyleft', fix: 'Keep your changes to the library itself open', src: 'Session 10, slide 8', near: [], why: 'With weak copyleft, such as the LGPL, only the library must stay open.',
+  cases: ['{N} improves an LGPL library and uses it in a closed app.', 'A licence wants the improved library to be shared, but not the rest of the program.'] });
+IDEA({ id: 'lic3', fam: 'lic', name: 'Strong copyleft', fix: 'Release the derivatives that you distribute on the same terms', src: 'Session 10, slide 8', near: [], why: 'With strong copyleft, such as the GPL, the whole derivative that you distribute follows the same terms.',
+  cases: ['{N} builds a program out of GPLv3 code and gives copies to customers.', 'A licence says that every changed version that is given out must carry the same licence.'] });
+IDEA({ id: 'lic4', fam: 'lic', name: 'No licence', fix: 'Ask for permission, or replace the code', src: 'Session 10, slide 9', near: [], why: 'Nothing was said, so nothing was allowed. No licence means no permission.',
+  cases: ['{N} copies a function from a blog that says nothing about reuse.', 'A useful script has no licence file, no notice and no terms.'] });
+
+FAM({ id: 'hack', topic: '10D', name: 'The hackathon IP stack: five layers', ask: 'Which layer of the hackathon IP stack is in trouble?', ask2: 'Which control fits?', col2: 'Control', decoys: [] });
+IDEA({ id: 'hack1', fam: 'hack', name: 'Pre-existing code and libraries', fix: 'Licence audit before the event', src: 'Session 10, slide 16', near: [], why: 'The code came from <b>before</b> the event, so its licences must be checked.',
+  cases: ['An entry contains three old libraries, and nobody has read their licences.', 'Half of an entry was taken from an older project with an unknown licence.'] });
+IDEA({ id: 'hack2', fam: 'hack', name: 'Code written during the event', fix: 'A clear ownership clause', src: 'Session 10, slide 16', near: [], why: 'The quarrel is about who <b>owns</b> the new code: the team or the organiser.',
+  cases: ['The organiser and the team both claim the code that was written on Saturday night.', 'A sponsor believes that paying for the event made it the owner of all the new code.'] });
+IDEA({ id: 'hack3', fam: 'hack', name: 'Ideas and prototypes', fix: 'A confidentiality clause', src: 'Session 10, slide 16', near: [], why: 'An idea was <b>shown</b> before it was protected.',
+  cases: ['A team explains its invention to a room of strangers before filing anything.', 'A judge posts a photo of a secret prototype.'] });
+IDEA({ id: 'hack4', fam: 'hack', name: 'App or brand name', fix: 'Search the register first', src: 'Session 10, slide 16', near: [], why: 'The clash is about a <b>name</b> that somebody already has.',
+  cases: ['An entry has the same name as a registered product.', 'Two days before the launch, a company writes to the team, “That brand is ours.”'] });
+IDEA({ id: 'hack5', fam: 'hack', name: 'Data supplied or used', fix: 'Data-use terms', src: 'Session 10, slide 16', near: [], why: 'The <b>data</b> was used beyond the consent or the purpose.',
+  cases: ['After the event, a team keeps the {D} and uses them for its own adverts.', 'Phone numbers that were given for the event are now used to train another app.'] });
+
+FAM({ id: 'branch', topic: '11A', name: 'Seven branches of AI', ask: 'Which branch of AI fits this task best?', ask2: 'What does that branch do?', col2: 'What it does', decoys: [['Blockchain', 'Keeps a shared record of transactions', 'This is not one of the seven branches on the slide.']] });
+IDEA({ id: 'br1', fam: 'branch', name: 'Machine learning', fix: 'Learns patterns from data', src: 'Session 11, slide 5', near: ['br2', 'br3', 'br4', 'br6'], why: 'The clue is learning a <b>pattern</b> from many past examples.',
+  cases: ['{O} uses thousands of old loan records to predict who will repay.', 'A mail program learns from past messages which new ones are spam.'] });
+IDEA({ id: 'br2', fam: 'branch', name: 'Deep learning', fix: 'Learns with many-layer neural networks', src: 'Session 11, slide 5', near: ['br1', 'br3', 'br4', 'br6'], why: 'The clue is the neural network with <b>many layers</b>.',
+  cases: ['A phone learns the owner’s face with a neural network of many layers.', 'Engineers add more layers to a neural network that recognises speech.'] });
+IDEA({ id: 'br3', fam: 'branch', name: 'Natural language processing', fix: 'Understands and generates language', src: 'Session 11, slide 5', near: ['br1', 'br2', 'br6'], why: 'The clue is <b>language</b>: reading, translating or answering.',
+  cases: ['An app translates messages from English into Twi.', 'Software reads customers’ letters to {O} and sorts them by topic.'] });
+IDEA({ id: 'br4', fam: 'branch', name: 'Computer vision', fix: 'Interprets images and video', src: 'Session 11, slide 5', near: ['br1', 'br2'], why: 'The clue is that the input is a <b>picture</b> or a video.',
+  cases: ['A camera at a toll gate reads number plates.', 'Software looks for broken bones in medical scans.'] });
+IDEA({ id: 'br5', fam: 'branch', name: 'Robotics', fix: 'Acts in the physical world', src: 'Session 11, slide 5', near: [], why: 'The clue is that something <b>moves</b> in the real world.',
+  cases: ['A machine carries boxes from shelf to shelf in a warehouse in Tema.', 'A drone drops medicine at a clinic across the lake.'] });
+IDEA({ id: 'br6', fam: 'branch', name: 'Generative AI', fix: 'Creates new text, images, audio or video', src: 'Session 11, slide 5', near: ['br1', 'br2', 'br3'], why: 'The clue is that something <b>new</b> is created.',
+  cases: ['{N} types one sentence and gets a new picture of a beach.', 'An app composes a new song in the style of highlife.'] });
+IDEA({ id: 'br7', fam: 'branch', name: 'Expert system', fix: 'Follows rules written by people', src: 'Session 11, slide 5', near: [], why: 'The clue is that <b>people wrote the rules</b>. Nothing was learned from data.',
+  cases: ['Nurses wrote 80 “if this, then that” rules, and the program follows them.', 'A repair guide on a screen asks fixed questions that engineers wrote, and ends with advice.'] });
+
+FAM({ id: 'learn', topic: '11A', name: 'Three ways machines learn', ask: 'Which way of learning is this?', ask2: 'How does it learn?', col2: 'How it learns', decoys: [['Expert system', 'It does not learn: people write its rules', 'An expert system follows rules written by people. It does not learn.']] });
+IDEA({ id: 'le1', fam: 'learn', name: 'Supervised learning', fix: 'From examples that already carry the right answer', src: 'Session 11, slide 7', near: [], why: 'Every example has a <b>label</b>, like a teacher’s answer key.',
+  cases: ['Each old loan record is marked “repaid” or “not repaid” before training.', 'A model studies leaf photos that a farmer has already marked “healthy” or “sick”.'] });
+IDEA({ id: 'le2', fam: 'learn', name: 'Unsupervised learning', fix: 'Finds groups in data with no labels', src: 'Session 11, slide 7', near: [], why: 'There are <b>no labels</b>. The program must find the groups itself.',
+  cases: ['A shop gives its sales data to a program, which forms groups of similar customers by itself.', 'Nobody has marked the songs, but a program puts similar ones together.'] });
+IDEA({ id: 'le3', fam: 'learn', name: 'Reinforcement learning', fix: 'From rewards and penalties over many trials', src: 'Session 11, slide 7', near: [], why: 'It <b>tries</b> again and again, and gets rewards or penalties.',
+  cases: ['A robot gets a point for each safe step and loses one for each fall.', 'A program plays a board game a million times and learns from winning and losing.'] });
+
+FAM({ id: 'bias', topic: '11B', name: 'Four sources of bias', ask: 'Which source of bias is this?', ask2: 'What does that source mean?', col2: 'What it means', decoys: [] });
+IDEA({ id: 'bi1', fam: 'bias', name: 'Historical bias', fix: 'Past unfairness that the data carries forward', src: 'Session 11, slides 15 and 24', near: [], why: 'The <b>past</b> decisions were unfair, and the model learned them.',
+  cases: ['For years, managers refused most women, and the new model has learned to do the same.', 'A hiring model copies the unfair choices of past managers at {O}.'] });
+IDEA({ id: 'bi2', fam: 'bias', name: 'Representation bias', fix: 'A group is under-present in the training data', src: 'Session 11, slides 15 and 24', near: [], why: 'Some people are <b>missing</b> from the examples.',
+  cases: ['A speech system was trained with almost no Twi speakers.', 'Only 2 in 100 of the training photos show older people.'] });
+IDEA({ id: 'bi3', fam: 'bias', name: 'Measurement bias', fix: 'A proxy misstates the real target', src: 'Session 11, slides 15 and 24', near: [], why: 'A <b>stand-in</b> is measured in place of the real thing.',
+  cases: ['A lender takes the price of a person’s phone as a sign of honesty.', 'A model uses the postcode in place of the applicant’s real income.'] });
+IDEA({ id: 'bi4', fam: 'bias', name: 'Deployment bias', fix: 'Used in a setting that its designers did not test', src: 'Session 11, slide 15', near: [], why: 'The model may be fine at home. It is now in a <b>new place</b> without a new test.',
+  cases: ['A model built for large city hospitals is switched on in a village clinic without new tests.', 'A fraud model made for credit cards in Europe is now used on mobile money, and nobody tested it again.'] });
+
+FAM({ id: 'theme', topic: '11B', name: 'Four ethics themes and their UNESCO principles', ask: 'Which of the four ethics themes is this about?', ask2: 'Which UNESCO principle matches it?', col2: 'UNESCO principle', decoys: [] });
+IDEA({ id: 'et1', fam: 'theme', name: 'Bias', fix: 'Fairness and non-discrimination', src: 'Session 11, slide 14', near: [], why: 'The core question is: is the outcome <b>fair across groups</b>?',
+  cases: ['A model works well for men and badly for women.', 'Good customers from one region are refused twice as often as good customers from another.'] });
+IDEA({ id: 'et2', fam: 'theme', name: 'Accountability', fix: 'Responsibility and accountability', src: 'Session 11, slide 14', near: [], why: 'The core question is: <b>who answers</b> for harm?',
+  cases: ['After a wrong decision, the bank blames the developer, and the developer blames the bank.', '“The computer did it,” says a manager, and nobody takes the blame.'] });
+IDEA({ id: 'et3', fam: 'theme', name: 'Privacy', fix: 'Right to privacy and data protection', src: 'Session 11, slide 14', near: [], why: 'The core question is: are <b>personal data and surveillance</b> controlled?',
+  cases: ['Cameras follow visitors by their faces through the market, without asking them.', 'A shop’s model looks at a shopping list and guesses that {N} is ill.'] });
+IDEA({ id: 'et4', fam: 'theme', name: 'Transparency', fix: 'Transparency and explainability', src: 'Session 11, slide 14', near: [], why: 'The core question is: can the decision be <b>explained</b>?',
+  cases: ['{N} is refused a loan and is told only, “The system said no.”', 'Applicants to {O} are never told that software ranks them.'] });
+
+FAM({ id: 'actor', topic: '11C', name: 'Who answers? Three actors', ask: 'Which actor failed in a duty?', ask2: 'What is that actor’s duty?', col2: 'Duty', decoys: [['Affected person', 'Object, ask for access, and claim for a loss', 'The affected person has rights here. The failure is somebody else’s.']] });
+IDEA({ id: 'ac1', fam: 'actor', name: 'Developer', fix: 'Test, document and fix the model', src: 'Session 11, slide 19', near: [], why: 'The failure happened while the model was <b>built</b> and documented.',
+  cases: ['The team that built a model never tested it by group.', 'The builders of a model knew about a fault and wrote nothing about it.'] });
+IDEA({ id: 'ac2', fam: 'actor', name: 'Deployer', fix: 'Check that it fits the setting; monitor; allow appeal', src: 'Session 11, slide 19', near: [], why: 'The failure belongs to the <b>organisation</b> that put the model to work.',
+  cases: ['After buying a model, {O} switched it on without checking that it suits local customers.', 'Customers who are refused by the model at {O} have no way to appeal.'] });
+IDEA({ id: 'ac3', fam: 'actor', name: 'User', fix: 'Use the output within its limits; escalate doubts', src: 'Session 11, slide 19', near: [], why: 'The failure belongs to the <b>person</b> who acts on the output.',
+  cases: ['A loan officer accepts every rejection from the system without reading it.', 'A nurse doubts the result of a tool, but tells nobody.'] });
+
+FAM({ id: 'nist', topic: '12A', name: 'NIST AI RMF: four functions', ask: 'Which NIST function is this?', ask2: 'What does that function ask for?', col2: 'What it asks for', decoys: [] });
+IDEA({ id: 'ni1', fam: 'nist', name: 'Govern', fix: 'Set policies, roles and accountability for AI risk', src: 'Session 12, slide 5', near: [], why: 'It is about <b>who is in charge</b>, and which policy counts.',
+  cases: ['The board of a company names one director who is responsible for AI risk.', 'A new policy says who may approve an AI tool at {O}.'] });
+IDEA({ id: 'ni2', fam: 'nist', name: 'Map', fix: 'Understand the context, purpose and affected people', src: 'Session 12, slide 5', near: [], why: 'It is about <b>what it is for, and whom it touches</b>.',
+  cases: ['Before building, a team writes down what the tool is for and whom it will affect.', 'A team visits villages to learn who will be touched by the new system.'] });
+IDEA({ id: 'ni3', fam: 'nist', name: 'Measure', fix: 'Assess performance, bias and reliability', src: 'Session 12, slide 5', near: [], why: 'It is about <b>testing and numbers</b>.',
+  cases: ['A tester compares the error rates of a model for young and old people.', 'The team calculates how often the model is right in each language.'] });
+IDEA({ id: 'ni4', fam: 'nist', name: 'Manage', fix: 'Act on risks: mitigate, monitor, and record decisions', src: 'Session 12, slide 5', near: [], why: 'It is about <b>acting</b> on a risk that was found.',
+  cases: ['The error rate was too high, so {O} adds a human check and records the decision.', 'The tool is switched off for one group until its fault is repaired.'] });
+
+FAM({ id: 'instr', topic: '12A', name: 'Six documents and their force', ask: 'Which document fits best?', ask2: 'What is its force, and what do we use it for?', col2: 'Force and use', decoys: [] });
+IDEA({ id: 'in1', fam: 'instr', name: 'UNESCO Recommendation', fix: 'Not binding (2021): shared global values', src: 'Session 12, slide 4', near: ['in2'], why: 'It is the global frame with ten ethical principles.',
+  cases: ['A team wants the global list of ten ethical principles for AI.', 'A teacher explains sustainability and human oversight as two of ten shared principles.'] });
+IDEA({ id: 'in2', fam: 'instr', name: 'OECD AI Principles', fix: 'Not binding (2019, updated 2024): policy design', src: 'Session 12, slide 4', near: ['in1'], why: 'They date from 2019, were updated in 2024, and help to design policy.',
+  cases: ['A ministry looks for AI principles that were first agreed in 2019 and updated in 2024.', 'An economist wants the AI principles that countries use when they design policy.'] });
+IDEA({ id: 'in3', fam: 'instr', name: 'NIST AI RMF', fix: 'Voluntary (2023): a risk process', src: 'Session 12, slide 4', near: [], why: 'It is the voluntary process with Govern, Map, Measure and Manage.',
+  cases: ['The board of a company wants to govern, map, measure and manage its AI risk.', 'A team looks for a voluntary process with four functions for AI risk.'] });
+IDEA({ id: 'in4', fam: 'instr', name: 'ISO/IEC 42001', fix: 'Management standard (2023): an organisation’s system', src: 'Session 12, slides 4 and 6', near: [], why: 'It sets requirements for a management system, and not for one product.',
+  cases: ['A company wants to show customers that its whole AI management system is systematic.', 'An auditor looks at how {O} plans, runs, checks and improves all its AI work.'] });
+IDEA({ id: 'in5', fam: 'instr', name: 'EU AI Act', fix: 'Binding in the EU (2024): risk tiers', src: 'Session 12, slides 4 and 7', near: [], why: 'It is the only one of the six that is binding law, and it works with risk tiers.',
+  cases: ['A firm in Accra sells a hiring tool to Berlin and asks which binding law it must check.', 'A lawyer looks up the risk tier of a credit-scoring system.'] });
+IDEA({ id: 'in6', fam: 'instr', name: 'AU Continental AI Strategy', fix: 'Policy framework (2024): African context', src: 'Session 12, slides 4 and 10', near: [], why: 'It is the framework for the continent.',
+  cases: ['A minister asks what the continent expects of African states on AI.', 'A policy team wants an African framework for inclusive growth through AI.'] });
+
+FAM({ id: 'tier', topic: '12B', name: 'EU AI Act: four risk tiers', ask: 'Which risk tier does this use fall into?', ask2: 'What is the main duty for that tier?', col2: 'Main duty', decoys: [] });
+IDEA({ id: 'ti1', fam: 'tier', name: 'Unacceptable', fix: 'Prohibited', src: 'Session 12, slide 8', near: [], why: 'Certain manipulative or social-scoring uses are banned outright.',
+  cases: ['A city gives people points for good behaviour and shuts out those with low scores.', 'A talking toy uses hidden tricks to push children into dangerous acts.'] });
+IDEA({ id: 'ti2', fam: 'tier', name: 'High', fix: 'Strict controls and documentation', src: 'Session 12, slide 8', near: [], why: 'It decides about money, jobs or vital services.',
+  cases: ['A model scores people who apply for loans at {O}.', 'Software ranks the people who apply for a teaching job.', 'A model controls part of the national electricity grid.'] });
+IDEA({ id: 'ti3', fam: 'tier', name: 'Limited', fix: 'Tell people that it is AI, or synthetic', src: 'Session 12, slide 8', near: [], why: 'It talks to people or makes synthetic content, so people must be told.',
+  cases: ['A chatbot answers questions about the opening hours of {O}.', 'An app turns an old photo into a speaking video.'] });
+IDEA({ id: 'ti4', fam: 'tier', name: 'Minimal', fix: 'No new duties', src: 'Session 12, slide 8', near: [], why: 'A mistake costs little. Spam filters and game AI are the slide’s examples.',
+  cases: ['A filter moves junk messages out of the inbox.', 'The computer plays the opposing team in a football game.'] });
+
+FAM({ id: 'role', topic: '12C', name: 'Roles in a live AI system', ask: 'Which role is described?', ask2: 'What does that role do, or hold?', col2: 'What the role does', decoys: [['Regulator', 'Supervises and enforces the law', 'The regulator is the Data Protection Commission. It is not part of the live system.']] });
+IDEA({ id: 'ro1', fam: 'role', name: 'Data controller', fix: 'Decides why and how personal data is processed', src: 'Session 12, slide 14', near: [], why: 'The clue is the <b>decision</b> about why and how.',
+  cases: ['The management of {O} decides to run a credit model on its customers, and chooses the data for it.', 'A hospital chooses which patient data its triage tool will use, and why.'] });
+IDEA({ id: 'ro2', fam: 'role', name: 'Data processor', fix: 'Processes data on the controller’s instructions', src: 'Session 12, slide 14', near: ['ro3'], why: 'The clue is that it follows <b>instructions</b>.',
+  cases: ['A cloud host stores {D} for {O} and does only what it is told.', 'A printing company sends letters to a list of customers, exactly as {O} instructs.'] });
+IDEA({ id: 'ro3', fam: 'role', name: 'AI developer', fix: 'Builds and tests the model', src: 'Session 12, slide 14', near: ['ro2'], why: 'The clue is <b>building</b> the model.',
+  cases: ['A software firm builds and tests the model that {O} will use.', 'A team of engineers trains a triage model and sells it to hospitals.'] });
+IDEA({ id: 'ro4', fam: 'role', name: 'Affected person', fix: 'Holds rights to object, to access and to compensation', src: 'Session 12, slide 14', near: [], why: 'The clue is that the decision is <b>about</b> this person.',
+  cases: ['{N} applies for a loan, and a model refuses.', 'A triage tool puts {N} at the end of the queue.'] });
