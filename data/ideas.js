@@ -1,6 +1,156 @@
 /* Ideas that students mix up, in families. The ideas drill, the ideas sheet and the mock exam all read from here.
    FAM: ask = part 1 question, ask2 = part 2 question, col2 = heading for the "fix" column, decoys = [name, fix, why it is wrong] for families of three.
    IDEA: near = members of the same family that could also be argued for its stories; the drill never offers those as wrong answers. */
+FAM({ id: 'oblig', topic: '1A', name: 'Four sources of obligation', ask: 'What kind of statement is this?', ask2: 'Where does this kind of obligation come from?', col2: 'Where it comes from',
+  decoys: [['Policy', 'The plan of one organisation', 'A policy says what one organisation will do, or does not intend to do. It is not one of the four sources on slide 4.']] });
+IDEA({ id: 'ob1', fam: 'oblig', name: 'Moral', fix: 'Personal conscience about right and wrong', src: 'Session 1, slides 4 and 5', near: [], why: 'It is a personal judgement of an act or a character. No group, profession or State is speaking.',
+  cases: ['“Cheating a blind customer is wicked,” says {N}.', '“One shouldn’t be greedy.”', '{N} says, “I could not sleep if I had read her letters.”'] });
+IDEA({ id: 'ob2', fam: 'oblig', name: 'Ethical', fix: 'Standards a group expects of its members', src: 'Session 1, slides 4 and 6', near: ['ob3'], why: 'A <b>group</b> says what it expects of its people.',
+  cases: ['In this choir, members are expected to keep private what they hear at rehearsals.', '“In our study group, nobody copies. That is what we expect of each other.”'] });
+IDEA({ id: 'ob3', fam: 'oblig', name: 'Professional', fix: 'The code that a profession sets for its practitioners', src: 'Session 1, slide 4', near: ['ob2'], why: 'A <b>professional body</b> is speaking to its members, in a written code.',
+  cases: ['“Members of this computing society must avoid conflicts of interest,” says its published code.', 'The written code of an engineers’ institute says that its members shall protect the public.'] });
+IDEA({ id: 'ob4', fam: 'oblig', name: 'Legal', fix: 'Rules enforced by a governing authority', src: 'Session 1, slides 4 and 7', near: [], why: 'Words such as “offence”, “court” and “fine” show that the <b>State</b> is speaking.',
+  cases: ['“Whoever enters a computer system without authority commits an offence.”', 'A court orders {N} to pay a fine for copying {D}.'] });
+
+FAM({ id: 'policy', topic: '1B', name: 'Five criteria for an enforceable policy', ask: 'Which criterion is missing here?', ask2: 'What would repair it?', col2: 'What repairs it', decoys: [] });
+IDEA({ id: 'po1', fam: 'policy', name: 'Dissemination', fix: 'Make the policy readily available, in print or online', src: 'Session 1, slide 9', near: [], why: 'Dissemination means distribution. The policy never reached the people.',
+  cases: ['The password policy of {O} lies in a locked drawer, and no one has received a copy.', '{N} asks where to find the policy on {D}, and nobody at {O} knows.'] });
+IDEA({ id: 'po2', fam: 'policy', name: 'Review', fix: 'Offer it in a form that people can read, such as another language or a recording', src: 'Session 1, slide 9', near: [], why: 'Review means that people are able to <b>read</b> it. They have the policy, but not in a form that they can use.',
+  cases: ['Everyone at {O} has the policy, but it is printed only in English, and half of the workers read only Twi.', 'The policy of {O} is sent to everybody as a picture that is too blurred to read.'] });
+IDEA({ id: 'po3', fam: 'policy', name: 'Comprehension', fix: 'Check the understanding, for example with a quiz', src: 'Session 1, slide 9', near: [], why: 'Comprehension means <b>understanding</b>. They read the words, but not the meaning.',
+  cases: ['Staff at {O} can read the policy in their own language, but none of them can explain what it asks them to do.', '{N} has read the whole policy twice, and still believes that it allows people to share passwords.'] });
+IDEA({ id: 'po4', fam: 'policy', name: 'Compliance', fix: 'Get an agreement, such as a signature or a logon banner', src: 'Session 1, slide 9', near: [], why: 'Compliance on this slide means <b>agreement</b>. Nobody was asked to agree.',
+  cases: ['Staff at {O} passed the quiz about the policy, but nobody was ever asked to sign or accept it.', '{N} understands the policy perfectly, and truthfully says, “I never agreed to it.”'] });
+IDEA({ id: 'po5', fam: 'policy', name: 'Uniform enforcement', fix: 'Apply it to everybody, whatever their status', src: 'Session 1, slide 9', near: [], why: 'Uniform means “the same for all”. Here status decides.',
+  cases: ['At {O}, {A} lost a job for sharing {D}, and a director who did the same got only a smile.', 'The policy of {O} is used only against junior staff.'] });
+
+FAM({ id: 'six', topic: '1C', name: 'Six philosophical theories', ask: 'Which theory is behind this reasoning?', ask2: 'What is the test question of that theory?', col2: 'Test question', decoys: [] });
+IDEA({ id: 'six1', fam: 'six', name: 'Relativism', fix: 'What do this community’s customs say?', src: 'Session 1, slides 10 and 11', near: [], why: 'Look for <b>culture</b> and custom.',
+  cases: ['“Everybody around here reads other people’s messages, so here it is right,” says {N}.', '“You cannot call it wrong. In our culture it has always been accepted.”'] });
+IDEA({ id: 'six2', fam: 'six', name: 'Divine command', fix: 'Is this commanded or forbidden by God?', src: 'Session 1, slides 10 and 11', near: [], why: 'Look for <b>God</b> and sacred texts.',
+  cases: ['“The scriptures forbid stealing, so I will not copy the {D},” says {N}.', '{N} asks a religious leader whether the sacred texts allow this kind of loan.'] });
+IDEA({ id: 'six3', fam: 'six', name: 'Virtue ethics', fix: 'What would a person of good character do?', src: 'Session 1, slides 10 and 11', near: [], why: 'Look for the <b>person</b>: honest, brave, kind.',
+  cases: ['“An honest and brave engineer would speak up, so I will speak up.”', '{N} asks, “What kind of person do I become if I hide this mistake?”'] });
+IDEA({ id: 'six4', fam: 'six', name: 'Kantianism', fix: 'Could I accept this rule for everyone?', src: 'Session 1, slides 10 and 12', near: [], why: 'Look for a <b>rule for everyone</b>, or for respect for persons as ends.',
+  cases: ['“If every company lied about its {D}, no one could believe any company. So the lie is wrong.”', '“You may not use these {D} without asking. People are not tools,” says {N}.'] });
+IDEA({ id: 'six5', fam: 'six', name: 'Utilitarianism', fix: 'Which option maximises well-being and minimises harm?', src: 'Session 1, slides 10 and 12', near: [], why: 'Look for the <b>result</b>, added up over all the people.',
+  cases: ['“Two million users gain a lot, and very few lose a little. So we should do it.”', '{N} adds up the benefits and the harms for everybody, and chooses the best total.'] });
+IDEA({ id: 'six6', fam: 'six', name: 'Social contract', fix: 'Would rational people agree to this rule?', src: 'Session 1, slides 10 and 12', near: [], why: 'Look for an <b>agreement</b> for mutual protection.',
+  cases: ['“We all give up a little freedom, so that all of us are protected. That is why the rule binds us.”', '{N} asks whether reasonable people, sitting together, would accept this rule for their mutual benefit.'] });
+
+FAM({ id: 'prin', topic: '2A', name: 'The four applied principles', ask: 'Which principle is this mainly about?', ask2: 'What does this principle oblige you to do?', col2: 'Your obligation', decoys: [] });
+IDEA({ id: 'pr1', fam: 'prin', name: 'Autonomy', fix: 'Respect a person’s informed choices', src: 'Session 2, slide 4', near: [], why: 'The point is the person’s own <b>choice</b>.',
+  cases: ['{O} switches on location tracking for all users without asking them.', '{N} said no to marketing messages, and {O} sends them all the same.'] });
+IDEA({ id: 'pr2', fam: 'prin', name: 'Beneficence', fix: 'Act to promote others’ well-being', src: 'Session 2, slide 4', near: [], why: 'Something <b>good is added</b> for people.',
+  cases: ['{A} adds a button that calls an ambulance, so that users get help faster.', 'A team at {O} builds a free app that tells farmers when rain is coming.'] });
+IDEA({ id: 'pr3', fam: 'prin', name: 'Non-maleficence', fix: 'Do not cause harm', src: 'Session 2, slide 4', near: [], why: 'A <b>harm is avoided</b>. Nothing new is added.',
+  cases: ['{A} refuses to publish {D}, because people could be exposed by it.', 'Before sharing old test files, {N} removes the real phone numbers, so that nobody is hurt.'] });
+IDEA({ id: 'pr4', fam: 'prin', name: 'Justice', fix: 'Share benefits and burdens fairly', src: 'Session 2, slide 4', near: [], why: 'The point is a fair share between <b>groups</b>.',
+  cases: ['The voice service of {O} works well for some accents and fails for others.', '{N} checks whether the loan app of {O} refuses women more often than men.'] });
+
+FAM({ id: 'clash', topic: '2B', name: 'Three principle conflicts', ask: 'Which two principles clash here?', ask2: 'Which example on the slide shows the same clash?', col2: 'The slide’s example',
+  decoys: [['Autonomy against justice', 'A rule gives one user two votes', 'This pair is not one of the three conflicts on slide 6, and it does not fit the story.']] });
+IDEA({ id: 'cl1', fam: 'clash', name: 'Autonomy against beneficence', fix: 'A fitness app overrides a user’s choice to protect their health', src: 'Session 2, slide 6', near: [], why: 'Someone is pushed towards their <b>own</b> good, against their own choice.',
+  cases: ['A sleep app locks the phone at ten o’clock, although {N} has refused this.', 'A pension app moves more money into savings, for the good of {N}, against a clear “no”.'] });
+IDEA({ id: 'cl2', fam: 'clash', name: 'Autonomy against non-maleficence', fix: 'A user insists on sharing data that could expose others', src: 'Session 2, slide 6', near: [], why: 'The choice of one person could harm <b>other</b> people.',
+  cases: ['{N} wants to publish a group chat that reveals the illness of a friend.', '{A} demands the right to post photos that show where other people live.'] });
+IDEA({ id: 'cl3', fam: 'clash', name: 'Beneficence against justice', fix: 'A service helps most users but leaves a minority without access', src: 'Session 2, slide 6', near: [], why: 'Many are helped, and a <b>minority</b> is left out.',
+  cases: ['A new app lets most patients book in seconds, but blind patients cannot use it at all.', '{O} closes its counters, because most customers like the website, and old customers are left behind.'] });
+
+FAM({ id: 'acmg', topic: '2C', name: 'ACM Code: points 1.1 to 1.7', ask: 'Which general point of the ACM Code fits best?', ask2: 'What is its wording?', col2: 'Wording on the slide', decoys: [] });
+IDEA({ id: 'ag1', fam: 'acmg', name: 'ACM 1.1', fix: 'Contribute to society and to human well-being', src: 'Session 2, slide 9', near: [], why: '1.1 is about doing good for <b>society</b>.',
+  cases: ['A group of programmers spends its weekends on a free reading app for village schools.', '{N} offers free help to build a flood-warning service for the whole region.'] });
+IDEA({ id: 'ag2', fam: 'acmg', name: 'ACM 1.2', fix: 'Avoid harm', src: 'Session 2, slide 9', near: [], why: '1.2 is about <b>harm</b>, and about reporting signs of danger.',
+  cases: ['A test shows that a heater controlled by an app can catch fire, and the team stops the launch.', '{N} finds that a medical device can show a wrong dose, and reports it at once.'] });
+IDEA({ id: 'ag3', fam: 'acmg', name: 'ACM 1.3', fix: 'Be honest and trustworthy', src: 'Session 2, slide 9', near: [], why: '1.3 is about telling the <b>truth</b>.',
+  cases: ['A developer openly tells {O} that the project will be three weeks late.', '{A} writes “tested” in a report, although nothing was tested.'] });
+IDEA({ id: 'ag4', fam: 'acmg', name: 'ACM 1.4', fix: 'Be fair and take action not to discriminate', src: 'Session 2, slide 9', near: [], why: '1.4 is about <b>equal treatment</b> of groups.',
+  cases: ['A hiring tool at {O} gives lower scores to people from one region.', 'A face login works badly for people with dark skin.'] });
+IDEA({ id: 'ag5', fam: 'acmg', name: 'ACM 1.5', fix: 'Respect the work required to produce new ideas, inventions, creative works, and computing artifacts', src: 'Session 2, slide 9', near: [], why: '1.5 is about credit for the <b>work</b> of others.',
+  cases: ['{N} copies a colleague’s code and puts a new name on it.', 'A team at {O} uses a photographer’s pictures without credit or permission.'] });
+IDEA({ id: 'ag6', fam: 'acmg', name: 'ACM 1.6', fix: 'Respect privacy', src: 'Session 2, slides 9 and 19', near: ['ag7'], why: '1.6 is about <b>collecting or looking</b> at personal information at all.',
+  cases: ['A torch app collects the contacts and movements of its users.', '{O} installs cameras in the changing room of its staff.'] });
+IDEA({ id: 'ag7', fam: 'acmg', name: 'ACM 1.7', fix: 'Honor confidentiality', src: 'Session 2, slides 9 and 19', near: ['ag6'], why: '1.7 is about <b>passing on</b> what you were trusted with.',
+  cases: ['A consultant who was trusted with the secret plans of {O} tells a friend about them.', '{N} repairs a lawyer’s computer, and later talks about the cases on it.'] });
+
+FAM({ id: 'acmp', topic: '2C', name: 'ACM Code: five professional responsibilities', ask: 'Which professional responsibility of the ACM Code fits best?', ask2: 'What is its wording?', col2: 'Wording on the slide', decoys: [] });
+IDEA({ id: 'ap1', fam: 'acmp', name: 'ACM 2.1', fix: 'Strive to achieve high quality in both the processes and products of professional work', src: 'Session 2, slide 10', near: [], why: '2.1 is about the <b>quality</b> of the work.',
+  cases: ['A team skips all its code reviews and delivers careless work.', '{N} knows that the program is full of small errors, and hands it over all the same.'] });
+IDEA({ id: 'ap2', fam: 'acmp', name: 'ACM 2.5', fix: 'Give comprehensive and thorough evaluations of computer systems and their impacts, including analysis of possible risks', src: 'Session 2, slide 10', near: [], why: '2.5 is about <b>studying</b> effects and risks.',
+  cases: ['{O} launches a system, and no one has studied what effects it could have.', 'Before the launch, {N} writes a full report on the effects and dangers of the new system.'] });
+IDEA({ id: 'ap3', fam: 'acmp', name: 'ACM 2.7', fix: 'Foster public awareness and understanding of computing, related technologies, and their consequences', src: 'Session 2, slide 10', near: [], why: '2.7 is about <b>teaching the public</b>.',
+  cases: ['{N} gives a free talk at the market about how scam messages work.', 'A team makes a short radio programme that tells villagers what an algorithm does.'] });
+IDEA({ id: 'ap4', fam: 'acmp', name: 'ACM 2.8', fix: 'Access computing and communication resources only when authorized or when compelled by the public good', src: 'Session 2, slide 10', near: [], why: '2.8 is about <b>permission</b> to enter.',
+  cases: ['{A} opens the mailbox of a colleague out of curiosity.', '{N} still uses an old login to look around in the network of {O}.'] });
+IDEA({ id: 'ap5', fam: 'acmp', name: 'ACM 2.9', fix: 'Design and implement systems that are robustly and usably secure', src: 'Session 2, slide 10', near: [], why: '2.9 is about <b>security</b> that is strong, and that people can really use.',
+  cases: ['The new system of {O} stores all passwords as plain text.', 'The login of {O} is so difficult that staff write the password on the wall.'] });
+
+FAM({ id: 'codes', topic: '2D', name: 'Four professional bodies', ask: 'Which body or code is described?', ask2: 'What does the slide say about it?', col2: 'Status and scope', decoys: [] });
+IDEA({ id: 'co1', fam: 'codes', name: 'ACM', fix: '2018 code: 7 general imperatives and 9 professional responsibilities', src: 'Session 2, slides 8 and 9', near: [], why: 'The ACM Code has <b>decimal numbers</b>, such as 1.2.',
+  cases: ['Its points have numbers such as 1.2, 2.8 and 3.7.', 'Its point 1.7 says “honor confidentiality”.'] });
+IDEA({ id: 'co2', fam: 'codes', name: 'IEEE', fix: '2020 version: 10 points in three sections', src: 'Session 2, slides 8 and 11', near: [], why: 'IEEE has <b>ten</b> points, and the first is public safety.',
+  cases: ['Its first point holds the safety, health and welfare of the public paramount.', 'Its third point asks members to avoid and disclose conflicts of interest.'] });
+IDEA({ id: 'co3', fam: 'codes', name: 'BCS', fix: 'Version 8, approved 8 June 2022: four headings', src: 'Session 2, slides 8 and 11', near: [], why: 'BCS has <b>four headings</b>: the public, my skill, my employer, my profession.',
+  cases: ['One of its headings is “Duty to Relevant Authority”.', 'It is the Chartered Institute for IT, and it speaks of “Professional Competence and Integrity”.'] });
+IDEA({ id: 'co4', fam: 'codes', name: 'IIPGH', fix: 'Professional body established on 7 March 2017', src: 'Session 2, slide 8', near: [], why: 'IIPGH is the <b>Ghanaian</b> body.',
+  cases: ['It is the professional body for ICT people in Ghana.', 'The slides give the date on which it was established, but no points of a code.'] });
+
+FAM({ id: 'temper', topic: '3A', name: 'The four temperaments', ask: 'Which temperament does this description suggest?', ask2: 'Which possible tendency should the team plan for?', col2: 'Possible tendency (to test)', decoys: [] });
+IDEA({ id: 'te1', fam: 'temper', name: 'Sanguine', fix: 'May downplay risks to keep the momentum', src: 'Session 3, slide 4', near: [], why: 'Sanguine <b>smiles</b>: sociable, optimistic, enthusiastic.',
+  cases: ['{N} is cheerful, talks to everyone and is sure that all will go well.', '{A} is full of enthusiasm, loves company and always expects the best.'] });
+IDEA({ id: 'te2', fam: 'temper', name: 'Choleric', fix: 'May favour results over process under pressure', src: 'Session 3, slide 4', near: [], why: 'Choleric <b>charges</b>: decisive, driven, competitive.',
+  cases: ['{N} decides in seconds, wants to win and hates waiting.', '{A} is driven, competitive and always the first to take command.'] });
+IDEA({ id: 'te3', fam: 'temper', name: 'Melancholic', fix: 'May over-apply rules, or freeze when rules conflict', src: 'Session 3, slide 4', near: [], why: 'Melancholic <b>measures</b>: careful, analytical, perfectionist.',
+  cases: ['{N} checks every line three times and wants the work to be perfect.', '{A} analyses every detail and is never quite satisfied with the result.'] });
+IDEA({ id: 'te4', fam: 'temper', name: 'Phlegmatic', fix: 'May stay silent about wrongdoing to keep the peace', src: 'Session 3, slide 4', near: [], why: 'Phlegmatic keeps the <b>peace</b>: calm, steady, avoids conflict.',
+  cases: ['{N} is calm and steady, and leaves the room when people argue.', '{A} never raises an objection, because peace in the office matters most.'] });
+
+FAM({ id: 'big5', topic: '3A', name: 'The Big Five traits', ask: 'Which Big Five trait is high here?', ask2: 'What does the slide link with this trait?', col2: 'Link to ethical conduct', decoys: [] });
+IDEA({ id: 'bf1', fam: 'big5', name: 'Openness', fix: 'Can support the questioning of unethical norms', src: 'Session 3, slide 5', near: [], why: 'Openness is <b>curiosity</b> and imagination.',
+  cases: ['{N} loves new ideas and imagines how things could be different.', '{A} is curious about everything and reads about subjects far outside the job.'] });
+IDEA({ id: 'bf2', fam: 'big5', name: 'Conscientiousness', fix: 'Generally linked with less counterproductive work behaviour', src: 'Session 3, slide 5', near: ['bf4'], why: 'Conscientiousness is <b>self-discipline</b> and dependability.',
+  cases: ['{N} keeps every deadline, follows the plan and can always be relied on.', '{A} has great self-discipline and never forgets a promise.'] });
+IDEA({ id: 'bf3', fam: 'big5', name: 'Extraversion', fix: 'Can help people speak up, or pressure others', src: 'Session 3, slide 5', near: [], why: 'Extraversion is <b>sociability</b> and assertiveness.',
+  cases: ['{N} is sociable, speaks first in every meeting and says clearly what is needed.', '{A} gets energy from people and likes to speak in front of a crowd.'] });
+IDEA({ id: 'bf4', fam: 'big5', name: 'Agreeableness', fix: 'Linked with less counterproductive work behaviour, but may resist reporting colleagues', src: 'Session 3, slide 5', near: ['bf2'], why: 'Agreeableness is <b>cooperation</b> and trust.',
+  cases: ['{N} trusts others easily and likes to cooperate.', '{A} is kind, helps everybody and finds it hard to speak against a colleague.'] });
+IDEA({ id: 'bf5', fam: 'big5', name: 'Neuroticism', fix: 'Linked with stress that can distort judgement', src: 'Session 3, slide 5', near: [], why: 'Neuroticism is <b>anxiety</b> and emotional reactivity.',
+  cases: ['{N} worries a lot and reacts strongly to every small problem.', '{A} is often anxious, and one short message from the boss can ruin the day.'] });
+
+FAM({ id: 'maslow', topic: '3B', name: 'Maslow’s five levels', ask: 'Which level of Maslow’s hierarchy is this about?', ask2: 'Where is this level on the pyramid?', col2: 'Place on the pyramid', decoys: [] });
+IDEA({ id: 'ms1', fam: 'maslow', name: 'Physiological', fix: 'Level 1, the base', src: 'Session 3, slide 7', near: [], why: 'This level is what the <b>body</b> needs: food, water, sleep.',
+  cases: ['{N} works a double shift with no food and no sleep.', 'The wage at {O} is so low that workers cannot buy enough to eat.'] });
+IDEA({ id: 'ms2', fam: 'maslow', name: 'Safety', fix: 'Level 2', src: 'Session 3, slide 7', near: [], why: 'This level is <b>security</b>, such as a safe job and income.',
+  cases: ['Staff at {O} hear that many of them may lose their jobs.', '{N} fears that the contract, and with it the income, will end next month.'] });
+IDEA({ id: 'ms3', fam: 'maslow', name: 'Love and belonging', fix: 'Level 3, the middle', src: 'Session 3, slide 7', near: [], why: 'This level is <b>friends</b>, family and being part of a group.',
+  cases: ['{N} joins in the cheating, so as not to be left out by friends.', '{A} is new, eats alone every day and longs to be part of the team.'] });
+IDEA({ id: 'ms4', fam: 'maslow', name: 'Esteem', fix: 'Level 4', src: 'Session 3, slide 7', near: [], why: 'This level is <b>respect</b> from others and from yourself.',
+  cases: ['{N} changes the figures, in order to win the award for the best manager.', '{A} wants respect and a title more than money.'] });
+IDEA({ id: 'ms5', fam: 'maslow', name: 'Self-actualisation', fix: 'Level 5, the top', src: 'Session 3, slides 7 and 13', near: [], why: 'This level is fulfilling your full <b>potential</b>.',
+  cases: ['{N} has money, friends and respect, and now wants to make full use of every talent.', '{A} leaves a comfortable job to become the best artist possible.'] });
+
+FAM({ id: 'defm', topic: '3B', name: 'Four defence mechanisms', ask: 'Which defence mechanism is at work?', ask2: 'How does this mechanism work?', col2: 'How it works', decoys: [] });
+IDEA({ id: 'de1', fam: 'defm', name: 'Denial', fix: 'Refuses that harm happened', src: 'Session 3, slide 8', near: [], why: 'The hidden sentence is: “<b>Nothing</b> happened.”',
+  cases: ['“It was a tiny leak of {D}. There was no real damage,” says {N}.', '{A} says that the customers of {O} lost nothing, although the records show that they did.'] });
+IDEA({ id: 'de2', fam: 'defm', name: 'Rationalisation', fix: 'Invents a good reason', src: 'Session 3, slide 8', near: [], why: 'The hidden sentence is: “I had a <b>reason</b>.”',
+  cases: ['“I only skipped the test because our users needed the app quickly,” says {N}.', '{A} says, “The boss would surely have said yes, if I had asked.”'] });
+IDEA({ id: 'de3', fam: 'defm', name: 'Projection', fix: 'Blames others for one’s own act', src: 'Session 3, slide 8', near: [], why: 'The hidden sentence is: “It was <b>them</b>.”',
+  cases: ['“The software made me do it,” says {N}, who pressed the button.', '{A} deleted the file, and says that the badly trained help desk is to blame.'] });
+IDEA({ id: 'de4', fam: 'defm', name: 'Intellectualisation', fix: 'Reduces people to abstractions', src: 'Session 3, slide 8', near: [], why: 'The hidden sentence is: “They are only <b>numbers</b>.”',
+  cases: ['“I do not see people there. I see rows in a table,” says {N}.', 'When asked about the patients who were harmed, {N} speaks only of error rates.'] });
+
+FAM({ id: 'chan', topic: '3C', name: 'Five elements of a reporting channel', ask: 'Which element of the reporting channel is missing or badly designed?', ask2: 'Which rule would repair it?', col2: 'A rule that repairs it (examples from this site)', decoys: [] });
+IDEA({ id: 'ch1', fam: 'chan', name: 'Receiver', fix: 'Reports go to two officers who are independent of the unit concerned', src: 'Session 3, slide 12', near: [], why: 'The receiver is <b>who</b> gets the report.',
+  cases: ['At {O}, a report about a manager lands on the desk of that same manager.', 'Staff at {O} are told to speak up, but nobody says to whom.'] });
+IDEA({ id: 'ch2', fam: 'chan', name: 'Anonymous option', fix: 'A web form asks for no name and gives a case number', src: 'Session 3, slide 12', near: [], why: 'The anonymous option lets people report <b>without a name</b>.',
+  cases: ['At {O}, every report must carry a full name and a staff number.', '{N} would report the misuse, but not under a real name, and the form allows nothing else.'] });
+IDEA({ id: 'ch3', fam: 'chan', name: 'Response time', fix: 'The reporter gets a receipt within two working days', src: 'Session 3, slide 12', near: ['ch5'], why: 'The response time says <b>by when</b> the reporter hears something.',
+  cases: ['{N} reported a problem to {O} in March, and by July nobody has replied.', 'The channel of {O} promises an answer “soon”.'] });
+IDEA({ id: 'ch4', fam: 'chan', name: 'Protection from retaliation', fix: 'Nobody may be punished for an honest report, and this is checked after three months', src: 'Session 3, slide 12', near: [], why: 'Protection keeps the reporter <b>safe</b> from punishment.',
+  cases: ['After a report, {N} is moved to night shifts as a punishment.', 'Staff at {O} say that people who report lose their chance of promotion.'] });
+IDEA({ id: 'ch5', fam: 'chan', name: 'Escalation path', fix: 'If nobody acts within ten days, the case goes to the next level', src: 'Session 3, slide 12', near: ['ch3'], why: 'The escalation path says <b>where next</b>, if a report is ignored.',
+  cases: ['The only officer at {O} puts a report aside, and there is no second place to go.', 'A report at {O} is rejected without a reason, and the rules name no next step.'] });
+
 FAM({ id: 'tpb', topic: '4A', name: 'Theory of Planned Behaviour: three predictors', ask: 'Which predictor in the Theory of Planned Behaviour does this show most clearly?', ask2: 'Which control works on that predictor?', col2: 'Control that works on it',
   decoys: [['Intention', 'Wait until the plan is carried out, and then punish', 'Intention is what the three predictors lead to. It is not one of them.']] });
 IDEA({ id: 'tpb1', fam: 'tpb', name: 'Attitude', fix: 'Show staff the real harm that the act causes', src: 'Session 4, slide 4', near: [], why: 'Attitude is the person’s own view of the act: is it good or bad?',

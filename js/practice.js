@@ -13,8 +13,9 @@
         '<p><span class="pill ' + (p.read ? 'ok' : '') + '">' + (p.read ? '✔ ' : '') + 'Notes read</span><span class="pill ' + (p.lessons === p.of ? 'ok' : '') + '">' + p.lessons + ' of ' + p.of + ' lessons done</span><span class="pill ' + (p.pass ? 'ok' : '') + '">' + (p.pass ? '✔ Test passed, best ' + p.best + '/6' : p.best ? 'Best test ' + p.best + '/6' : 'Test not taken') + '</span></p>' +
         '<div class="row">' + (open ? L('topic/' + t.id, 'Study', 'btn' + (p.read ? '' : ' main')) + L('test/' + t.id, p.pass ? 'Take the test again' : 'Take the test', 'btn' + (p.read && !p.pass ? ' main' : '')) : '<span class="muted">Opens when you pass the test before it.</span><button type="button" class="btn" data-open="' + t.id + '">Open it early</button>') + '</div></li>';
     });
-    html += '</ol><h2>Coming in later batches</h2><p class="muted">These sessions are part of the exam too. Until their lessons are here, study them from your slides.</p><ul class="list">' +
-      DB.sessions.filter(function (s) { return !s.ready; }).map(function (s) { return '<li><div style="padding:12px 14px"><b>Session ' + s.id + ': ' + s.title + '</b> <span class="pill">Batch ' + s.batch + '</span><br><span class="muted small">' + s.about + '</span></div></li>'; }).join('') + '</ul>';
+    var later = DB.sessions.filter(function (s) { return !s.ready; }); html += '</ol>';
+    if (later.length) html += '<h2>Coming in later batches</h2><p class="muted">These sessions are part of the exam too. Until their lessons are here, study them from your slides.</p><ul class="list">' +
+      later.map(function (s) { return '<li><div style="padding:12px 14px"><b>Session ' + s.id + ': ' + s.title + '</b> <span class="pill">Batch ' + s.batch + '</span><br><span class="muted small">' + s.about + '</span></div></li>'; }).join('') + '</ul>';
     return { title: 'Checklist', html: html };
   };
 

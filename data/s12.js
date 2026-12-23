@@ -117,6 +117,11 @@ ${T(['Role', 'What the role does', 'In the example'], [
 <p><b>Who starts what?</b> The Commission starts an enforcement notice. The <b>person</b> starts a compensation claim.</p>` }
   ] });
 TERMS('12C', [
+  ['Algorithmic impact assessment', 'A written check of who could be affected by an automated system, how badly, and what will be done about it.', 'Added: from week 12 of the outline, which has no slides.'],
+  ['Datasheet', 'A document about a data set: why it was made, what is in it, how it was collected, and what it may be used for.', 'Added: from week 12 of the outline, which has no slides.'],
+  ['Human in the loop', 'Nothing happens until a person approves the result of the system.', 'Added: from week 12 of the outline, which has no slides.'],
+  ['Human on the loop', 'The system acts by itself, while a person watches and can stop it.', 'Added: from week 12 of the outline, which has no slides.'],
+  ['Model drift', 'The results of a model get worse, because the world has changed since it was trained.', 'Added: from week 12 of the outline, which has no slides.'],
   ['Right to object', 'A person’s right to challenge the processing of their data (Act 843 s.20(2)).'],
   ['Privacy by design', 'Building privacy controls into the system from the start.'],
   ['Regulator', 'The body that supervises and enforces a law.'],

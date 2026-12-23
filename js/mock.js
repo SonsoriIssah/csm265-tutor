@@ -13,7 +13,7 @@
       var m = Core.MOCKS[k], marks = m.obj + m.theory * 15;
       html += '<div class="card"><h2>' + m.name + '</h2><p class="stat">' + m.mins + ' min</p><p>' + m.obj + ' objective questions, 1 mark each.<br>' + m.theory + ' written ' + (m.theory > 1 ? 'questions' : 'question') + ', 15 marks each: part (a) 5, part (b) 10.<br><b>' + marks + ' marks in total.</b></p><button type="button" class="btn main" data-start="' + k + '">Start the ' + k + ' paper</button></div>';
     });
-    html += '</div><p class="muted small">So far the papers draw on Sessions ' + DB.sessions.filter(function (x) { return x.ready; }).map(function (x) { return x.id; }).join(', ') + ' only. More sessions join as they are added.</p>';
+    html += '</div><p class="muted small">The papers draw on all 12 sessions.</p>';
     if (s.mocks.length) html += '<h2>Your past papers</h2>' + T(['Date', 'Paper', 'Objective', 'Written', 'Score', 'Review'], s.mocks.map(function (x, i) { return [U.date(x.at), Core.MOCKS[x.mock.mode].name, x.score.obj + '/' + x.mock.obj.length, x.marked ? x.score.theory + '/' + (x.mock.total - x.mock.obj.length) : 'Not marked yet', x.marked ? x.score.pct + '%' : '–', L('review/' + i, 'Open')]; }).reverse());
     return { title: 'Mock exam', html: html, init: function (m) {
       m.querySelectorAll('[data-start]').forEach(function (b) { b.onclick = function () {

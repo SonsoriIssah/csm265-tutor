@@ -70,11 +70,12 @@ ${T(['Group', 'Terms', 'What makes it wrong'], [
     { h: 'What the codes say: protect and stop', src: 'Session 9, slide 18', body: `
 <p>A <b>professional code</b> is a profession’s written standards. For each case the lecturer asks two things: <b>what do you protect</b>, and <b>what do you stop</b>?</p>
 ${T(['Clause', 'In short', 'Protect', 'Stop'], [
-  ['IEEE 1', 'Public safety, health and welfare come first', 'Public welfare', 'Hiding dangers; dishonest claims'],
-  ['IEEE 2', 'Do not injure others by false or malicious acts', 'Reputation, property, jobs', 'False or malicious media'],
+  ['IEEE clause 1', 'Public safety, health and welfare come first', 'Public welfare', 'Hiding dangers; dishonest claims'],
+  ['IEEE clause 2', 'Do not injure others by false or malicious acts', 'Reputation, property, jobs', 'False or malicious media'],
   ['BCS Public Interest 1', 'Regard for health, privacy, security and wellbeing', 'Privacy and wellbeing', 'Careless use of likeness or data'],
   ['BCS Public Interest 2', 'Regard for the rights of third parties', 'Third parties’ rights', 'Using a likeness without right'],
-  ['ACM 1.2, 1.3, 1.6', 'Avoid harm; be honest; respect privacy', 'Users and the public', 'Harmful or deceptive media']])}` },
+  ['ACM 1.2, 1.3, 1.6', 'Avoid harm; be honest; respect privacy', 'Users and the public', 'Harmful or deceptive media']])}
+${FLAG('Slide 18 writes “IEEE cl. 2” for not injuring others. This is not <b>point</b> 2 of the IEEE Code. The code has ten points in three sections. Not injuring others is <b>point 9</b>, and it stands in <b>section II</b>. So the slide probably means section II. In the exam, write “IEEE clause 2 (section II, point 9)”.')}` },
     { h: 'Three theories, one test each', src: 'Session 9, slide 17', body: `
 ${T(['Theory', 'Question to ask', 'On deepfakes'], [
   ['Virtue ethics (Aristotle)', 'What would an honest, just person do?', 'Stop deceit, cruelty and coercion'],
@@ -201,7 +202,7 @@ MCQ('9B', 'Session 9, slide 14', 'A caller with the exact voice of the managing 
   ['Cheapfake', 'That is real footage out of context.'],
   ['Biometric authentication', 'That is a way of checking identity, not a kind of attack.']]);
 MCQ('9B', 'Session 9, slide 18', 'Which clause speaks most directly about not injuring a person’s reputation by false or malicious actions?', [
-  ['IEEE clause 2', 'Right. It names property, reputation and employment.'],
+  ['IEEE clause 2', 'Right. It names property, reputation and employment. In the full code this is point 9, in section II.'],
   ['ACM 2.6', 'That is about working only in your area of competence.'],
   ['IEEE clause 1', 'Clause 1 is about the safety, health and welfare of the public.'],
   ['Act 843 s.28', 'That is a law on security measures, not a professional code.']]);
